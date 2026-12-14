@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">TickTock</string>
+    <string name="app_full_name">TickTock – Analog Clock</string>
+    <string name="app_subtitle">Analog Clock &amp; Widget</string>
+    <string name="widget_name">TickTock Analog Clock</string>
+    <string name="widget_description">Real-time Analog Clock widget with optional Home Screen tick sound.</string>
+    <string name="widget_accessibility_marker">TickTock Analog Clock Widget</string>
+    <string name="speaker_toggle_cd">Toggle analog clock tick sound</string>
+    <string name="speaker_on_label">Widget Sound: ON</string>
+    <string name="speaker_off_label">Widget Sound: OFF</string>
+    <string name="speaker_on_hint">Plays a gentle tick each second only while the widget is visible on your Home Screen.</string>
+    <string name="speaker_off_hint">Ticking sound is muted.</string>
+    <string name="accessibility_service_label">TickTock Home Visibility</string>
+    <string name="accessibility_service_description">Detects when the TickTock Home Screen Widget is actively visible on your Home Screen so ticking sound stops immediately in other apps, Recents, or on the Lock Screen.</string>
+    <string name="visibility_title">Home Screen Visibility Guard</string>
+    <string name="visibility_active">Active — Tick sound plays strictly on Home Screen only</string>
+    <string name="visibility_inactive">Inactive — Enable to allow Home Screen tick sound (safe mute active)</string>
+    <string name="visibility_button_enable">Enable Visibility Guard</string>
+    <string name="visibility_button_manage">Manage Accessibility</string>
+    <string name="widget_card_title">Home Screen Widget</string>
+    <string name="widget_count_none">No widget placed on Home Screen yet</string>
+    <string name="widget_count_active">%1$d active widget(s) on Home Screen</string>
+    <string name="add_widget_button">Add Widget to Home Screen</string>
+    <string name="add_widget_manual_hint">Long-press your Home Screen → Widgets → TickTock Analog Clock.</string>
+    <string name="toast_enable_visibility">Speaker ON — Enable "TickTock Home Visibility" in TickTock app for Home Screen sound.</string>
+</resources>

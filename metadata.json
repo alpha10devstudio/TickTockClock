@@ -1,0 +1,6 @@
+{
+  "name": "TickTock",
+  "description": "TickTock – Analog Clock & Widget (com.alpha10.ticktock)",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

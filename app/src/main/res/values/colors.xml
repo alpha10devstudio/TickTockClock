@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="emerald_deep">#06351A</color>
+    <color name="emerald_primary">#075222</color>
+    <color name="emerald_surface">#0B2917</color>
+    <color name="emerald_card">#103620</color>
+    <color name="emerald_card_stroke">#1E5B37</color>
+    <color name="gold_accent">#F5B400</color>
+    <color name="gold_bright">#FFC928</color>
+    <color name="crimson_second">#D62828</color>
+    <color name="text_primary">#F8FAFC</color>
+    <color name="text_secondary">#B7D3C0</color>
+    <color name="status_active">#35D25C</color>
+    <color name="status_muted">#94A3B8</color>
+</resources>

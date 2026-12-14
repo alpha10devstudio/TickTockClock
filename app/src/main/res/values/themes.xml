@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.TickTock" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="colorPrimary">@color/gold_accent</item>
+        <item name="colorOnPrimary">@color/emerald_deep</item>
+        <item name="colorSurface">@color/emerald_surface</item>
+        <item name="android:windowBackground">@color/emerald_surface</item>
+        <item name="android:statusBarColor">@color/emerald_deep</item>
+        <item name="android:navigationBarColor">@color/emerald_deep</item>
+    </style>
+</resources>
