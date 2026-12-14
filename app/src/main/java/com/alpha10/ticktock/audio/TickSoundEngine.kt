@@ -89,7 +89,7 @@ object TickSoundEngine {
                 .build()
             player.setAudioAttributes(attributes)
 
-            context.resources.openRawResourceFd(R.raw.tick).use { afd ->
+            context.resources.openRawResourceFd(R.raw.tick_clean_synced).use { afd ->
                 player.setDataSource(afd.fileDescriptor, afd.startOffset, afd.length)
             }
 
