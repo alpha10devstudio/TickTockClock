@@ -2,7 +2,8 @@ package com.alpha10.ticktock.audio
 
 import android.content.Context
 import android.media.AudioAttributes
-import android.media.SoundPool
+import android.media.MediaPlayer
+import android.media.audiofx.LoudnessEnhancer
 import android.os.Build
 import android.os.Handler
 import android.os.Looper
@@ -14,17 +15,19 @@ import com.alpha10.ticktock.widget.WidgetSecondHandRenderer
 
 object TickSoundEngine {
 
+    private const val LOUDNESS_GAIN_MB = 900
+    private const val TRACK_DURATION_MS = 60_000L
+
     private val mainHandler = Handler(Looper.getMainLooper())
 
     @Volatile
     private var isRunning = false
 
     private var appContext: Context? = null
-    private var soundPool: SoundPool? = null
-    private var tickSoundId: Int = 0
-    private var isSoundLoaded = false
+    private var mediaPlayer: MediaPlayer? = null
+    private var loudnessEnhancer: LoudnessEnhancer? = null
 
-    private val tickRunnable = object : Runnable {
+    private val guardRunnable = object : Runnable {
         override fun run() {
             val ctx = appContext
             if (!isRunning || ctx == null) {
@@ -37,14 +40,12 @@ object TickSoundEngine {
                 return
             }
 
-            playSingleTick()
-
             if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S) {
                 val ids = TickTockWidgetProvider.getWidgetIds(ctx)
                 WidgetSecondHandRenderer.updateSecondHandOverlayIfLegacy(ctx, ids)
             }
 
-            scheduleNextSecond()
+            scheduleNextSecondCheck()
         }
     }
 
@@ -56,71 +57,112 @@ object TickSoundEngine {
             return
         }
 
-        if (isRunning) {
+        if (isRunning && mediaPlayer != null) {
             return
         }
 
+        stop()
         appContext = ctx
-        ensureSoundPoolLoaded(ctx)
-        isRunning = true
-        scheduleNextSecond()
+
+        if (startMediaPlayer(ctx)) {
+            isRunning = true
+            scheduleNextSecondCheck()
+        } else {
+            stop()
+        }
     }
 
     @Synchronized
     fun stop() {
         isRunning = false
-        mainHandler.removeCallbacks(tickRunnable)
-        releaseSoundPool()
+        mainHandler.removeCallbacks(guardRunnable)
+        releaseAudioResources()
         appContext = null
     }
 
-    private fun ensureSoundPoolLoaded(context: Context) {
-        if (soundPool != null) return
+    private fun startMediaPlayer(context: Context): Boolean {
+        val player = MediaPlayer()
+        return try {
+            val attributes = AudioAttributes.Builder()
+                .setUsage(AudioAttributes.USAGE_MEDIA)
+                .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
+                .build()
+            player.setAudioAttributes(attributes)
 
-        val attributes = AudioAttributes.Builder()
-            .setUsage(AudioAttributes.USAGE_ASSISTANCE_SONIFICATION)
-            .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
-            .build()
-
-        val pool = SoundPool.Builder()
-            .setMaxStreams(1)
-            .setAudioAttributes(attributes)
-            .build()
-
-        isSoundLoaded = false
-        pool.setOnLoadCompleteListener { _, sampleId, status ->
-            if (status == 0 && sampleId == tickSoundId) {
-                isSoundLoaded = true
+            context.resources.openRawResourceFd(R.raw.tick).use { afd ->
+                player.setDataSource(afd.fileDescriptor, afd.startOffset, afd.length)
             }
+
+            player.isLooping = true
+            player.setVolume(1.0f, 1.0f)
+            player.setOnErrorListener { _, _, _ ->
+                stop()
+                true
+            }
+            player.prepare()
+
+            val offsetMs = (System.currentTimeMillis() % TRACK_DURATION_MS).toInt()
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                player.seekTo(offsetMs.toLong(), MediaPlayer.SEEK_CLOSEST)
+            } else {
+                player.seekTo(offsetMs)
+            }
+
+            attachLoudnessEnhancer(player.audioSessionId)
+            player.start()
+            mediaPlayer = player
+            true
+        } catch (_: Exception) {
+            try {
+                player.release()
+            } catch (_: Exception) {
+            }
+            false
         }
-
-        tickSoundId = pool.load(context, R.raw.clock_tick, 1)
-        soundPool = pool
     }
 
-    private fun playSingleTick() {
-        val pool = soundPool ?: return
-        if (!isSoundLoaded || tickSoundId == 0) return
-        pool.play(tickSoundId, 0.7f, 0.7f, 1, 0, 1.0f)
+    private fun attachLoudnessEnhancer(audioSessionId: Int) {
+        try {
+            val enhancer = LoudnessEnhancer(audioSessionId)
+            enhancer.setTargetGain(LOUDNESS_GAIN_MB)
+            enhancer.enabled = true
+            loudnessEnhancer = enhancer
+        } catch (_: Exception) {
+            loudnessEnhancer = null
+        }
     }
 
-    private fun scheduleNextSecond() {
-        mainHandler.removeCallbacks(tickRunnable)
+    private fun scheduleNextSecondCheck() {
+        mainHandler.removeCallbacks(guardRunnable)
         if (!isRunning) return
         val nowMillis = System.currentTimeMillis()
         val delayMillis = 1000L - (nowMillis % 1000L)
-        mainHandler.postAtTime(tickRunnable, SystemClock.uptimeMillis() + delayMillis)
+        mainHandler.postAtTime(guardRunnable, SystemClock.uptimeMillis() + delayMillis)
     }
 
     @Synchronized
-    private fun releaseSoundPool() {
-        isSoundLoaded = false
-        tickSoundId = 0
+    private fun releaseAudioResources() {
         try {
-            soundPool?.release()
+            loudnessEnhancer?.enabled = false
+            loudnessEnhancer?.release()
         } catch (_: Exception) {
         } finally {
-            soundPool = null
+            loudnessEnhancer = null
+        }
+
+        val player = mediaPlayer
+        mediaPlayer = null
+        if (player != null) {
+            try {
+                if (player.isPlaying) {
+                    player.stop()
+                }
+            } catch (_: IllegalStateException) {
+            }
+            try {
+                player.release()
+            } catch (_: Exception) {
+            }
         }
     }
 }
