@@ -20,8 +20,10 @@ import com.alpha10.assaah.MainActivity
 import com.alpha10.assaah.R
 import com.alpha10.assaah.data.AsSaahPrefs
 import com.alpha10.assaah.data.DhikrCatalogRepository
+import com.alpha10.assaah.data.DhikrPlaybackScope
 import com.alpha10.assaah.data.DhikrPreset
 import com.alpha10.assaah.data.PlaybackTrackStep
+import com.alpha10.assaah.logic.TickConditionsEvaluator
 import com.alpha10.assaah.widget.AsSaahWidgetProvider
 
 class DhikrPlaybackService : Service() {
@@ -50,20 +52,27 @@ class DhikrPlaybackService : Service() {
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         when (intent?.action) {
             ACTION_STOP -> {
+                AsSaahPrefs.setDhikrArmed(this, false)
                 stopPlaybackAndService()
                 return START_NOT_STICKY
             }
 
             ACTION_PAUSE -> {
-                pausePlayback()
+                pausePlayback(removeNotification = false)
                 return START_NOT_STICKY
             }
 
-            ACTION_RESUME -> {
-                if (activeSession && trackQueue.isNotEmpty()) {
+            ACTION_PAUSE_HOME_HIDE -> {
+                pausePlayback(removeNotification = true)
+                return START_NOT_STICKY
+            }
+
+            ACTION_RESUME, ACTION_RESUME_HOME -> {
+                val targetPresetId = AsSaahPrefs.getSelectedPresetId(this)
+                if (activeSession && trackQueue.isNotEmpty() && currentPreset?.id == targetPresetId) {
                     resumePlayback()
                 } else {
-                    startPresetPlayback(AsSaahPrefs.getSelectedPresetId(this))
+                    startPresetPlayback(targetPresetId)
                 }
                 return START_STICKY
             }
@@ -80,6 +89,13 @@ class DhikrPlaybackService : Service() {
                 val presetId = intent?.getStringExtra(EXTRA_PRESET_ID)
                     ?: AsSaahPrefs.getSelectedPresetId(this)
                 AsSaahPrefs.setSelectedPresetId(this, presetId)
+                AsSaahPrefs.setDhikrArmed(this, true)
+                if (AsSaahPrefs.getDhikrPlaybackScope(this) == DhikrPlaybackScope.HOME_WIDGET_ONLY &&
+                    !TickConditionsEvaluator.isHomeWidgetReady(this)
+                ) {
+                    pausePlayback(removeNotification = true)
+                    return START_NOT_STICKY
+                }
                 startPresetPlayback(presetId)
                 return START_STICKY
             }
@@ -116,7 +132,7 @@ class DhikrPlaybackService : Service() {
         currentStepTitle = queue.first().label
 
         promoteToForeground(buildNotification(preset, queue.first(), isPlayingNow = true))
-        notifyStateChanged()
+        notifyStateChanged(this)
         playCurrentTrack()
     }
 
@@ -127,7 +143,7 @@ class DhikrPlaybackService : Service() {
 
         currentStepTitle = step.label
         updateNotification(buildNotification(preset, step, isPlayingNow = true))
-        notifyStateChanged()
+        notifyStateChanged(this)
 
         releasePlayer()
         val player = MediaPlayer()
@@ -176,8 +192,18 @@ class DhikrPlaybackService : Service() {
         }
     }
 
-    private fun pausePlayback() {
-        if (!activeSession || paused) return
+    private fun pausePlayback(removeNotification: Boolean) {
+        if (!activeSession) {
+            isActivelyPlaying = false
+            isPausedState = false
+            if (removeNotification) {
+                demoteForegroundOnly()
+            }
+            notifyStateChanged(this)
+            return
+        }
+        if (paused && !removeNotification) return
+
         paused = true
         handler.removeCallbacks(nextTrackRunnable)
         try {
@@ -191,12 +217,16 @@ class DhikrPlaybackService : Service() {
         isActivelyPlaying = false
         isPausedState = true
 
-        val preset = currentPreset
-        val step = trackQueue.getOrNull(trackIndex)
-        if (preset != null && step != null) {
-            updateNotification(buildNotification(preset, step, isPlayingNow = false))
+        if (removeNotification) {
+            demoteForegroundOnly()
+        } else {
+            val preset = currentPreset
+            val step = trackQueue.getOrNull(trackIndex)
+            if (preset != null && step != null) {
+                updateNotification(buildNotification(preset, step, isPlayingNow = false))
+            }
         }
-        notifyStateChanged()
+        notifyStateChanged(this)
     }
 
     private fun resumePlayback() {
@@ -209,9 +239,9 @@ class DhikrPlaybackService : Service() {
         val preset = currentPreset
         val step = trackQueue.getOrNull(trackIndex)
         if (preset != null && step != null) {
-            updateNotification(buildNotification(preset, step, isPlayingNow = true))
+            promoteToForeground(buildNotification(preset, step, isPlayingNow = true))
         }
-        notifyStateChanged()
+        notifyStateChanged(this)
 
         val existing = mediaPlayer
         if (existing != null) {
@@ -224,14 +254,18 @@ class DhikrPlaybackService : Service() {
         playCurrentTrack()
     }
 
-    private fun stopPlaybackAndService() {
-        clearActivePlaybackState()
+    private fun demoteForegroundOnly() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
             stopForeground(STOP_FOREGROUND_REMOVE)
         } else {
             @Suppress("DEPRECATION")
             stopForeground(true)
         }
+    }
+
+    private fun stopPlaybackAndService() {
+        clearActivePlaybackState()
+        demoteForegroundOnly()
         stopSelf()
     }
 
@@ -247,7 +281,7 @@ class DhikrPlaybackService : Service() {
         activePresetId = null
         currentStepTitle = null
 
-        notifyStateChanged()
+        notifyStateChanged(this)
     }
 
     private fun releasePlayer() {
@@ -332,6 +366,7 @@ class DhikrPlaybackService : Service() {
             .setContentIntent(contentPi)
             .setOngoing(isPlayingNow)
             .setOnlyAlertOnce(true)
+            .setCategory(NotificationCompat.CATEGORY_TRANSPORT)
             .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
             .addAction(
                 if (isPlayingNow) R.drawable.ic_stop else R.drawable.ic_play,
@@ -364,21 +399,15 @@ class DhikrPlaybackService : Service() {
         }
     }
 
-    private fun notifyStateChanged() {
-        val stateIntent = Intent(ACTION_STATE_CHANGED).apply {
-            setPackage(packageName)
-        }
-        sendBroadcast(stateIntent)
-        AsSaahWidgetProvider.refreshAllWidgets(this)
-    }
-
     companion object {
         const val CHANNEL_ID = "assaah_dhikr_playback"
         const val NOTIFICATION_ID = 4401
 
         const val ACTION_PLAY = "com.alpha10.assaah.service.ACTION_PLAY"
         const val ACTION_PAUSE = "com.alpha10.assaah.service.ACTION_PAUSE"
+        const val ACTION_PAUSE_HOME_HIDE = "com.alpha10.assaah.service.ACTION_PAUSE_HOME_HIDE"
         const val ACTION_RESUME = "com.alpha10.assaah.service.ACTION_RESUME"
+        const val ACTION_RESUME_HOME = "com.alpha10.assaah.service.ACTION_RESUME_HOME"
         const val ACTION_STOP = "com.alpha10.assaah.service.ACTION_STOP"
         const val ACTION_RELOAD_QUEUE = "com.alpha10.assaah.service.ACTION_RELOAD_QUEUE"
         const val ACTION_STATE_CHANGED = "com.alpha10.assaah.ACTION_PLAYBACK_STATE_CHANGED"
@@ -405,36 +434,121 @@ class DhikrPlaybackService : Service() {
         var currentStepTitle: String? = null
             private set
 
+        private fun notifyStateChanged(context: Context) {
+            val appCtx = context.applicationContext
+            val stateIntent = Intent(ACTION_STATE_CHANGED).apply {
+                setPackage(appCtx.packageName)
+            }
+            appCtx.sendBroadcast(stateIntent)
+            AsSaahWidgetProvider.refreshAllWidgets(appCtx)
+        }
+
         fun startPreset(context: Context, presetId: String) {
-            AsSaahPrefs.setSelectedPresetId(context, presetId)
-            val intent = Intent(context, DhikrPlaybackService::class.java).apply {
+            val appCtx = context.applicationContext
+            AsSaahPrefs.setSelectedPresetId(appCtx, presetId)
+            AsSaahPrefs.setDhikrArmed(appCtx, true)
+
+            if (AsSaahPrefs.getDhikrPlaybackScope(appCtx) == DhikrPlaybackScope.HOME_WIDGET_ONLY &&
+                !TickConditionsEvaluator.isHomeWidgetReady(appCtx)
+            ) {
+                // Do not play yet while inside app/background; auto-starts when Home Screen appears.
+                if (isServiceActive) {
+                    try {
+                        appCtx.startService(
+                            Intent(appCtx, DhikrPlaybackService::class.java).apply {
+                                action = ACTION_PAUSE_HOME_HIDE
+                            }
+                        )
+                    } catch (_: Exception) {
+                    }
+                } else {
+                    notifyStateChanged(appCtx)
+                }
+                return
+            }
+
+            val intent = Intent(appCtx, DhikrPlaybackService::class.java).apply {
                 action = ACTION_PLAY
                 putExtra(EXTRA_PRESET_ID, presetId)
             }
-            ContextCompat.startForegroundService(context.applicationContext, intent)
+            ContextCompat.startForegroundService(appCtx, intent)
         }
 
         fun toggleFromExternal(context: Context) {
-            if (isActivelyPlaying || isServiceActive) {
-                stopPlayback(context)
+            val appCtx = context.applicationContext
+            val isHomeOnly = AsSaahPrefs.getDhikrPlaybackScope(appCtx) == DhikrPlaybackScope.HOME_WIDGET_ONLY
+            val isCurrentlyOn = isActivelyPlaying || (isHomeOnly && AsSaahPrefs.isDhikrArmed(appCtx))
+            if (isCurrentlyOn) {
+                stopPlayback(appCtx)
             } else {
-                startPreset(context, AsSaahPrefs.getSelectedPresetId(context))
+                startPreset(appCtx, AsSaahPrefs.getSelectedPresetId(appCtx))
             }
+        }
+
+        fun resumeOrStartForHome(context: Context) {
+            val appCtx = context.applicationContext
+            if (!AsSaahPrefs.isDhikrArmed(appCtx)) return
+            val selectedId = AsSaahPrefs.getSelectedPresetId(appCtx)
+            if (isActivelyPlaying && activePresetId == selectedId) return
+            val intent = Intent(appCtx, DhikrPlaybackService::class.java).apply {
+                action = ACTION_RESUME_HOME
+            }
+            ContextCompat.startForegroundService(appCtx, intent)
+        }
+
+        fun pauseForHomeHide(context: Context) {
+            val appCtx = context.applicationContext
+            if (!isServiceActive && !isActivelyPlaying) return
+            try {
+                val intent = Intent(appCtx, DhikrPlaybackService::class.java).apply {
+                    action = ACTION_PAUSE_HOME_HIDE
+                }
+                appCtx.startService(intent)
+            } catch (_: Exception) {
+            }
+        }
+
+        fun onPlaybackScopeChanged(context: Context) {
+            val appCtx = context.applicationContext
+            val scope = AsSaahPrefs.getDhikrPlaybackScope(appCtx)
+            if (scope == DhikrPlaybackScope.HOME_WIDGET_ONLY) {
+                if (isServiceActive || isActivelyPlaying) {
+                    AsSaahPrefs.setDhikrArmed(appCtx, true)
+                    if (!TickConditionsEvaluator.isHomeWidgetReady(appCtx)) {
+                        pauseForHomeHide(appCtx)
+                    }
+                }
+            } else {
+                if (AsSaahPrefs.isDhikrArmed(appCtx) && !isActivelyPlaying) {
+                    startPreset(appCtx, AsSaahPrefs.getSelectedPresetId(appCtx))
+                }
+            }
+            notifyStateChanged(appCtx)
         }
 
         fun reloadIfRunning(context: Context) {
+            val appCtx = context.applicationContext
             if (!isServiceActive) return
-            val intent = Intent(context, DhikrPlaybackService::class.java).apply {
+            val intent = Intent(appCtx, DhikrPlaybackService::class.java).apply {
                 action = ACTION_RELOAD_QUEUE
             }
-            ContextCompat.startForegroundService(context.applicationContext, intent)
+            ContextCompat.startForegroundService(appCtx, intent)
         }
 
         fun stopPlayback(context: Context) {
-            val intent = Intent(context, DhikrPlaybackService::class.java).apply {
-                action = ACTION_STOP
+            val appCtx = context.applicationContext
+            AsSaahPrefs.setDhikrArmed(appCtx, false)
+            if (isServiceActive) {
+                try {
+                    val intent = Intent(appCtx, DhikrPlaybackService::class.java).apply {
+                        action = ACTION_STOP
+                    }
+                    appCtx.startService(intent)
+                } catch (_: Exception) {
+                }
+            } else {
+                notifyStateChanged(appCtx)
             }
-            context.applicationContext.startService(intent)
         }
     }
 }

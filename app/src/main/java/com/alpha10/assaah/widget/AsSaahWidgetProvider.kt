@@ -10,11 +10,13 @@ import android.graphics.drawable.Icon
 import android.os.Build
 import android.view.View
 import android.widget.RemoteViews
+import android.widget.Toast
 import com.alpha10.assaah.DhikrPopupActivity
 import com.alpha10.assaah.MainActivity
 import com.alpha10.assaah.R
 import com.alpha10.assaah.data.AsSaahPrefs
 import com.alpha10.assaah.data.ClockCustomization
+import com.alpha10.assaah.data.DhikrPlaybackScope
 import com.alpha10.assaah.logic.HomeVisibilityTracker
 import com.alpha10.assaah.service.DhikrPlaybackService
 import com.alpha10.assaah.ui.ClockFaceRenderer
@@ -49,8 +51,38 @@ class AsSaahWidgetProvider : AppWidgetProvider() {
         super.onReceive(context, intent)
         when (intent.action) {
             ACTION_TOGGLE_DHIKR -> {
+                val turningOn = !DhikrPlaybackService.isActivelyPlaying &&
+                    !(AsSaahPrefs.getDhikrPlaybackScope(context) == DhikrPlaybackScope.HOME_WIDGET_ONLY &&
+                        AsSaahPrefs.isDhikrArmed(context))
                 DhikrPlaybackService.toggleFromExternal(context)
+                if (turningOn &&
+                    AsSaahPrefs.getDhikrPlaybackScope(context) == DhikrPlaybackScope.HOME_WIDGET_ONLY &&
+                    !HomeVisibilityTracker.isServiceConnected
+                ) {
+                    Toast.makeText(
+                        context.applicationContext,
+                        R.string.dhikr_scope_guard_warning,
+                        Toast.LENGTH_LONG
+                    ).show()
+                }
                 refreshAllWidgets(context)
+            }
+
+            ACTION_TOGGLE_TICK_SOUND -> {
+                val newEnabled = !AsSaahPrefs.isTickSoundEnabled(context)
+                AsSaahPrefs.setTickSoundEnabled(context, newEnabled)
+                HomeVisibilityTracker.evaluateAndApply(context)
+                refreshAllWidgets(context)
+                context.sendBroadcast(
+                    Intent(ACTION_TICK_STATE_CHANGED).setPackage(context.packageName)
+                )
+                if (newEnabled && !HomeVisibilityTracker.isServiceConnected) {
+                    Toast.makeText(
+                        context.applicationContext,
+                        R.string.toast_enable_visibility_tick,
+                        Toast.LENGTH_LONG
+                    ).show()
+                }
             }
 
             ACTION_REFRESH_WIDGETS,
@@ -64,6 +96,8 @@ class AsSaahWidgetProvider : AppWidgetProvider() {
 
     companion object {
         const val ACTION_TOGGLE_DHIKR = "com.alpha10.assaah.ACTION_TOGGLE_DHIKR"
+        const val ACTION_TOGGLE_TICK_SOUND = "com.alpha10.assaah.ACTION_TOGGLE_TICK_SOUND"
+        const val ACTION_TICK_STATE_CHANGED = "com.alpha10.assaah.ACTION_TICK_STATE_CHANGED"
         const val ACTION_REFRESH_WIDGETS = "com.alpha10.assaah.ACTION_REFRESH_WIDGETS"
 
         fun getWidgetIds(context: Context): IntArray {
@@ -85,11 +119,14 @@ class AsSaahWidgetProvider : AppWidgetProvider() {
             appWidgetManager: AppWidgetManager,
             appWidgetIds: IntArray
         ) {
-            val isDhikrPlaying = DhikrPlaybackService.isActivelyPlaying
+            val isHomeOnly = AsSaahPrefs.getDhikrPlaybackScope(context) == DhikrPlaybackScope.HOME_WIDGET_ONLY
+            val isDhikrOn = DhikrPlaybackService.isActivelyPlaying ||
+                (isHomeOnly && AsSaahPrefs.isDhikrArmed(context))
+            val isTickOn = AsSaahPrefs.isTickSoundEnabled(context)
             val customization = AsSaahPrefs.getCustomization(context)
 
             for (appWidgetId in appWidgetIds) {
-                val views = buildRemoteViews(context, isDhikrPlaying, customization)
+                val views = buildRemoteViews(context, isDhikrOn, isTickOn, customization)
                 appWidgetManager.updateAppWidget(appWidgetId, views)
             }
         }
@@ -97,34 +134,56 @@ class AsSaahWidgetProvider : AppWidgetProvider() {
         private fun buildRemoteViews(
             context: Context,
             isDhikrPlaying: Boolean,
+            isTickEnabled: Boolean,
             customization: ClockCustomization
         ): RemoteViews {
             val views = RemoteViews(context.packageName, R.layout.widget_assaah)
 
             applyThemeAndHandsToRemoteViews(context, views, customization)
 
-            // Right-side playback button (toggles active Dhikr / Tasbih / 99 Names)
-            val speakerIconRes = if (isDhikrPlaying) R.drawable.ic_speaker_on else R.drawable.ic_speaker_off
-            val speakerBgRes = if (isDhikrPlaying) R.drawable.bg_speaker_button_on else R.drawable.bg_speaker_button_off
+            // Top-right button: toggles Dua-Dhikr / Tasbih / 99 Names playback
+            val dhikrIconRes = if (isDhikrPlaying) R.drawable.ic_stop else R.drawable.ic_play
+            val dhikrBgRes = if (isDhikrPlaying) R.drawable.bg_speaker_button_on else R.drawable.bg_speaker_button_off
+            views.setImageViewResource(R.id.btn_widget_dhikr_toggle, dhikrIconRes)
+            views.setInt(R.id.btn_widget_dhikr_toggle, "setBackgroundResource", dhikrBgRes)
+            views.setContentDescription(
+                R.id.btn_widget_dhikr_toggle,
+                context.getString(R.string.dhikr_toggle_cd)
+            )
+
+            val dhikrIntent = Intent(context, AsSaahWidgetProvider::class.java).apply {
+                action = ACTION_TOGGLE_DHIKR
+            }
+            val dhikrPendingIntent = PendingIntent.getBroadcast(
+                context,
+                1004,
+                dhikrIntent,
+                PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+            )
+            views.setOnClickPendingIntent(R.id.btn_widget_dhikr_toggle, dhikrPendingIntent)
+
+            // Bottom-right speaker button: toggles Clock Tick-Tick Sound independently
+            val speakerIconRes = if (isTickEnabled) R.drawable.ic_speaker_on else R.drawable.ic_speaker_off
+            val speakerBgRes = if (isTickEnabled) R.drawable.bg_speaker_button_on else R.drawable.bg_speaker_button_off
             views.setImageViewResource(R.id.btn_widget_speaker, speakerIconRes)
             views.setInt(R.id.btn_widget_speaker, "setBackgroundResource", speakerBgRes)
             views.setContentDescription(
                 R.id.btn_widget_speaker,
-                context.getString(R.string.speaker_toggle_cd)
+                context.getString(R.string.tick_toggle_cd)
             )
 
-            val toggleIntent = Intent(context, AsSaahWidgetProvider::class.java).apply {
-                action = ACTION_TOGGLE_DHIKR
+            val tickIntent = Intent(context, AsSaahWidgetProvider::class.java).apply {
+                action = ACTION_TOGGLE_TICK_SOUND
             }
-            val togglePendingIntent = PendingIntent.getBroadcast(
+            val tickPendingIntent = PendingIntent.getBroadcast(
                 context,
                 1001,
-                toggleIntent,
+                tickIntent,
                 PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
             )
-            views.setOnClickPendingIntent(R.id.btn_widget_speaker, togglePendingIntent)
+            views.setOnClickPendingIntent(R.id.btn_widget_speaker, tickPendingIntent)
 
-            // Left-side list icon button (opens quick Dhikr / Tasbih popup overlay)
+            // Bottom-left list icon button (opens quick Dhikr / Tasbih popup overlay)
             val popupIntent = Intent(context, DhikrPopupActivity::class.java).apply {
                 flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
             }
@@ -179,15 +238,16 @@ class AsSaahWidgetProvider : AppWidgetProvider() {
                         Icon.createWithResource(context, R.drawable.clock_second)
                     )
                 } else {
-                    // Always render dial + all 3 hands with identical 200px @ 80dpi (400dp intrinsic)
-                    // bitmaps whenever customized, preventing both dial-shrinking and hand-shrinking bugs.
-                    val size = ClockFaceRenderer.WIDGET_BITMAP_SIZE_PX
+                    // Render dial at 600px @ 240dpi and hands at 400px @ 160dpi (both 400dp intrinsic)
+                    // for razor-sharp visuals without shrinking dial or hands.
+                    val dialSize = ClockFaceRenderer.WIDGET_DIAL_SIZE_PX
+                    val handSize = ClockFaceRenderer.WIDGET_HAND_SIZE_PX
                     val dialIcon = Icon.createWithBitmap(
-                        ClockFaceRenderer.renderDialBitmap(context, customization.theme, size)
+                        ClockFaceRenderer.renderDialBitmap(context, customization.theme, dialSize)
                     )
                     val hourIcon = Icon.createWithBitmap(
                         ClockFaceRenderer.renderSingleHandBitmap(
-                            sizePx = size,
+                            sizePx = handSize,
                             handIndex = 0,
                             color = customization.effectiveHourColor,
                             strokeWidth1254 = customization.effectiveHourWidth
@@ -195,7 +255,7 @@ class AsSaahWidgetProvider : AppWidgetProvider() {
                     )
                     val minuteIcon = Icon.createWithBitmap(
                         ClockFaceRenderer.renderSingleHandBitmap(
-                            sizePx = size,
+                            sizePx = handSize,
                             handIndex = 1,
                             color = customization.effectiveMinuteColor,
                             strokeWidth1254 = customization.effectiveMinuteWidth
@@ -203,7 +263,7 @@ class AsSaahWidgetProvider : AppWidgetProvider() {
                     )
                     val secondIcon = Icon.createWithBitmap(
                         ClockFaceRenderer.renderSingleHandBitmap(
-                            sizePx = size,
+                            sizePx = handSize,
                             handIndex = 2,
                             color = customization.effectiveSecondColor,
                             strokeWidth1254 = customization.effectiveSecondWidth,

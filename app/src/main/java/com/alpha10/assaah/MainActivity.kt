@@ -30,6 +30,7 @@ import androidx.core.content.ContextCompat
 import com.alpha10.assaah.audio.TickSoundEngine
 import com.alpha10.assaah.data.AsSaahPrefs
 import com.alpha10.assaah.data.DhikrCatalogRepository
+import com.alpha10.assaah.data.DhikrPlaybackScope
 import com.alpha10.assaah.data.DhikrPreset
 import com.alpha10.assaah.data.PresetType
 import com.alpha10.assaah.data.TasbihCounts
@@ -59,6 +60,9 @@ class MainActivity : AppCompatActivity() {
     // Dhikr & Tasbih views
     private lateinit var tvDhikrPlaybackStatus: TextView
     private lateinit var btnDhikrPlayStop: MaterialButton
+    private lateinit var btnScopeHomeOnly: MaterialButton
+    private lateinit var btnScopeAnywhere: MaterialButton
+    private lateinit var tvDhikrScopeHint: TextView
     private lateinit var tvDhikrGap: TextView
     private lateinit var btnResetGap: MaterialButton
     private lateinit var seekDhikrGap: SeekBar
@@ -143,6 +147,7 @@ class MainActivity : AppCompatActivity() {
         override fun onReceive(context: Context, intent: Intent) {
             when (intent.action) {
                 DhikrPlaybackService.ACTION_STATE_CHANGED -> refreshDhikrSectionUi()
+                AsSaahWidgetProvider.ACTION_TICK_STATE_CHANGED -> refreshTickSoundUi()
                 else -> analogClockView.refreshNow()
             }
         }
@@ -179,6 +184,9 @@ class MainActivity : AppCompatActivity() {
 
         tvDhikrPlaybackStatus = findViewById(R.id.tv_dhikr_playback_status)
         btnDhikrPlayStop = findViewById(R.id.btn_dhikr_play_stop)
+        btnScopeHomeOnly = findViewById(R.id.btn_scope_home_only)
+        btnScopeAnywhere = findViewById(R.id.btn_scope_anywhere)
+        tvDhikrScopeHint = findViewById(R.id.tv_dhikr_scope_hint)
         tvDhikrGap = findViewById(R.id.tv_dhikr_gap)
         btnResetGap = findViewById(R.id.btn_reset_gap)
         seekDhikrGap = findViewById(R.id.seek_dhikr_gap)
@@ -234,12 +242,28 @@ class MainActivity : AppCompatActivity() {
         populateMainPresetsList()
 
         btnDhikrPlayStop.setOnClickListener {
-            if (DhikrPlaybackService.isActivelyPlaying || DhikrPlaybackService.isServiceActive) {
+            val isHomeOnly = AsSaahPrefs.getDhikrPlaybackScope(this) == DhikrPlaybackScope.HOME_WIDGET_ONLY
+            val isOn = DhikrPlaybackService.isActivelyPlaying ||
+                DhikrPlaybackService.isServiceActive ||
+                (isHomeOnly && AsSaahPrefs.isDhikrArmed(this))
+            if (isOn) {
                 DhikrPlaybackService.stopPlayback(this)
                 refreshDhikrSectionUi()
             } else {
                 startDhikrWithPermissionCheck(AsSaahPrefs.getSelectedPresetId(this))
             }
+        }
+
+        btnScopeHomeOnly.setOnClickListener {
+            AsSaahPrefs.setDhikrPlaybackScope(this, DhikrPlaybackScope.HOME_WIDGET_ONLY)
+            DhikrPlaybackService.onPlaybackScopeChanged(this)
+            refreshDhikrSectionUi()
+        }
+
+        btnScopeAnywhere.setOnClickListener {
+            AsSaahPrefs.setDhikrPlaybackScope(this, DhikrPlaybackScope.ANYWHERE_WITH_NOTIFICATION)
+            DhikrPlaybackService.onPlaybackScopeChanged(this)
+            refreshDhikrSectionUi()
         }
 
         seekDhikrGap.setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
@@ -295,8 +319,10 @@ class MainActivity : AppCompatActivity() {
             tvSubtitle.text = buildPresetSubtitle(preset)
 
             card.setOnClickListener {
-                val isPlayingThis = DhikrPlaybackService.isActivelyPlaying &&
-                    DhikrPlaybackService.activePresetId == preset.id
+                val isHomeOnly = AsSaahPrefs.getDhikrPlaybackScope(this) == DhikrPlaybackScope.HOME_WIDGET_ONLY
+                val isPlayingThis = (DhikrPlaybackService.isActivelyPlaying &&
+                    DhikrPlaybackService.activePresetId == preset.id) ||
+                    (isHomeOnly && AsSaahPrefs.isDhikrArmed(this) && AsSaahPrefs.getSelectedPresetId(this) == preset.id)
                 if (isPlayingThis) {
                     DhikrPlaybackService.stopPlayback(this)
                 } else {
@@ -334,18 +360,43 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun refreshDhikrSectionUi() {
+        val scope = AsSaahPrefs.getDhikrPlaybackScope(this)
+        val isHomeOnly = scope == DhikrPlaybackScope.HOME_WIDGET_ONLY
         val isPlaying = DhikrPlaybackService.isActivelyPlaying
+        val isOnVisual = isPlaying || (isHomeOnly && AsSaahPrefs.isDhikrArmed(this))
         val selectedId = DhikrPlaybackService.activePresetId ?: AsSaahPrefs.getSelectedPresetId(this)
         val activePreset = DhikrCatalogRepository.getPresetById(this, selectedId)
 
-        tvDhikrPlaybackStatus.text = if (isPlaying) {
-            val label = DhikrPlaybackService.currentStepTitle ?: activePreset.titleBn
-            getString(R.string.dhikr_status_playing, label)
-        } else {
-            activePreset.titleBn
+        val gold = ContextCompat.getColor(this, R.color.gold_accent)
+        val deepEmerald = ContextCompat.getColor(this, R.color.emerald_deep)
+        val secondary = ContextCompat.getColor(this, R.color.text_secondary)
+        val stroke = ContextCompat.getColor(this, R.color.emerald_card_stroke)
+
+        listOf(
+            btnScopeHomeOnly to isHomeOnly,
+            btnScopeAnywhere to !isHomeOnly
+        ).forEach { (btn, active) ->
+            btn.backgroundTintList = ColorStateList.valueOf(if (active) gold else Color.TRANSPARENT)
+            btn.setTextColor(if (active) deepEmerald else secondary)
+            btn.strokeColor = ColorStateList.valueOf(if (active) gold else stroke)
         }
 
-        btnDhikrPlayStop.setText(if (isPlaying) R.string.dhikr_stop else R.string.dhikr_play)
+        val visibilityEnabled = HomeVisibilityTracker.isServiceConnected ||
+            AsSaahHomeVisibilityService.isEnabledInSettings(this)
+        tvDhikrScopeHint.visibility = if (isHomeOnly && !visibilityEnabled) View.VISIBLE else View.GONE
+
+        tvDhikrPlaybackStatus.text = when {
+            isPlaying -> {
+                val label = DhikrPlaybackService.currentStepTitle ?: activePreset.titleBn
+                getString(R.string.dhikr_status_playing, label)
+            }
+            isHomeOnly && AsSaahPrefs.isDhikrArmed(this) -> {
+                "${activePreset.titleBn} • ${getString(R.string.dhikr_scope_home_waiting)}"
+            }
+            else -> activePreset.titleBn
+        }
+
+        btnDhikrPlayStop.setText(if (isOnVisual) R.string.dhikr_stop else R.string.dhikr_play)
 
         updateGapUi(AsSaahPrefs.getDhikrGapMs(this))
 
@@ -360,7 +411,8 @@ class MainActivity : AppCompatActivity() {
         for (binding in presetRowViews) {
             binding.tvSubtitle.text = buildPresetSubtitle(binding.preset)
             val isSelected = binding.preset.id == selectedId
-            val isPlayingRow = isPlaying && binding.preset.id == DhikrPlaybackService.activePresetId
+            val isPlayingRow = (isPlaying && binding.preset.id == DhikrPlaybackService.activePresetId) ||
+                (isHomeOnly && AsSaahPrefs.isDhikrArmed(this) && isSelected)
 
             binding.card.strokeColor = if (isSelected) goldStroke else normalStroke
             binding.card.strokeWidth = ((if (isSelected) 2f else 1f) * dp).roundToInt()
@@ -442,6 +494,7 @@ class MainActivity : AppCompatActivity() {
             if (suppressSwitchCallback) return@setOnCheckedChangeListener
             AsSaahPrefs.setTickSoundEnabled(this, isChecked)
             HomeVisibilityTracker.evaluateAndApply(this)
+            AsSaahWidgetProvider.refreshAllWidgets(this)
             refreshTickSoundUi()
         }
 
@@ -809,6 +862,7 @@ class MainActivity : AppCompatActivity() {
             addAction(Intent.ACTION_TIMEZONE_CHANGED)
             addAction(Intent.ACTION_DATE_CHANGED)
             addAction(DhikrPlaybackService.ACTION_STATE_CHANGED)
+            addAction(AsSaahWidgetProvider.ACTION_TICK_STATE_CHANGED)
         }
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             registerReceiver(stateUpdateReceiver, filter, Context.RECEIVER_NOT_EXPORTED)

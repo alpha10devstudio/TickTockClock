@@ -37,6 +37,17 @@ data class TasbihCounts(
     val allahuAkbar: Int
 )
 
+enum class DhikrPlaybackScope(val id: String) {
+    HOME_WIDGET_ONLY("home_widget_only"),
+    ANYWHERE_WITH_NOTIFICATION("anywhere_with_notification");
+
+    companion object {
+        fun fromId(id: String?): DhikrPlaybackScope {
+            return entries.firstOrNull { it.id == id } ?: ANYWHERE_WITH_NOTIFICATION
+        }
+    }
+}
+
 object AsSaahPrefs {
 
     private const val PREFS_NAME = "assaah_prefs"
@@ -57,6 +68,8 @@ object AsSaahPrefs {
     // Dhikr & Tasbih playback preferences
     private const val KEY_SELECTED_PRESET_ID = "selected_dhikr_preset_id"
     private const val KEY_DHIKR_GAP_MS = "dhikr_gap_ms"
+    private const val KEY_DHIKR_PLAYBACK_SCOPE = "dhikr_playback_scope"
+    private const val KEY_DHIKR_ARMED = "dhikr_playback_armed"
     private const val KEY_TAHLIL_100_PATTERN = "tahlil_100_pattern_enabled"
     private const val KEY_BIG_MIX_SUBHAN = "big_mix_subhan"
     private const val KEY_BIG_MIX_HAMD = "big_mix_hamd"
@@ -89,6 +102,30 @@ object AsSaahPrefs {
     fun setTickVolume(context: Context, volume: Float) {
         val prefs = context.applicationContext.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
         prefs.edit().putFloat(KEY_TICK_VOLUME, volume.coerceIn(0f, 1f)).commit()
+    }
+
+    fun getDhikrPlaybackScope(context: Context): DhikrPlaybackScope {
+        val prefs = context.applicationContext.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+        return DhikrPlaybackScope.fromId(
+            prefs.getString(KEY_DHIKR_PLAYBACK_SCOPE, DhikrPlaybackScope.ANYWHERE_WITH_NOTIFICATION.id)
+        )
+    }
+
+    @SuppressLint("ApplySharedPref")
+    fun setDhikrPlaybackScope(context: Context, scope: DhikrPlaybackScope) {
+        val prefs = context.applicationContext.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+        prefs.edit().putString(KEY_DHIKR_PLAYBACK_SCOPE, scope.id).commit()
+    }
+
+    fun isDhikrArmed(context: Context): Boolean {
+        val prefs = context.applicationContext.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+        return prefs.getBoolean(KEY_DHIKR_ARMED, false)
+    }
+
+    @SuppressLint("ApplySharedPref")
+    fun setDhikrArmed(context: Context, armed: Boolean) {
+        val prefs = context.applicationContext.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+        prefs.edit().putBoolean(KEY_DHIKR_ARMED, armed).commit()
     }
 
     fun getSelectedPresetId(context: Context): String {

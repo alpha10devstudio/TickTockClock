@@ -22,11 +22,12 @@ object ClockFaceRenderer {
 
     private const val VIEWPORT = 1254f
 
-    // 200px @ 80 dpi => 200 * (160/80) = 400dp intrinsic size across ALL densities.
-    // Ensures AOSP AnalogClock scales dial and all 3 hands uniformly to fill 100% of any widget size
-    // without shrinking hands or shrinking the clock face.
-    const val WIDGET_BITMAP_SIZE_PX = 200
-    const val WIDGET_BITMAP_DENSITY_DPI = 80
+    // Uniform 400dp intrinsic size across ALL densities (density = sizePx * 160 / 400):
+    // - Dial: 600px @ 240 dpi -> razor-sharp numerals & ticks on FHD+/QHD+ screens (1.44 MB)
+    // - Hands: 400px @ 160 dpi -> crisp edges with low total RemoteViews memory (0.64 MB each)
+    const val WIDGET_DIAL_SIZE_PX = 600
+    const val WIDGET_HAND_SIZE_PX = 400
+    const val WIDGET_COMPOSITE_SIZE_PX = 520
 
     private val DECIMAL_NUMERALS = arrayOf("12", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11")
     private val ROMAN_NUMERALS = arrayOf("XII", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI")
@@ -115,10 +116,10 @@ object ClockFaceRenderer {
 
         drawHourIndices(canvas, cx, cy, outerRadius, scale, theme)
 
-        val brandPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        val brandPaint = Paint(Paint.ANTI_ALIAS_FLAG or Paint.SUBPIXEL_TEXT_FLAG or Paint.DITHER_FLAG).apply {
             color = theme.numeralColor
-            alpha = 150
-            textSize = 42f * scale
+            alpha = 195
+            textSize = 44f * scale
             textAlign = Paint.Align.CENTER
             typeface = Typeface.create(Typeface.SANS_SERIF, Typeface.BOLD)
             letterSpacing = 0.08f
@@ -140,7 +141,7 @@ object ClockFaceRenderer {
         scale: Float,
         theme: ClockTheme
     ) {
-        val textPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        val textPaint = Paint(Paint.ANTI_ALIAS_FLAG or Paint.SUBPIXEL_TEXT_FLAG or Paint.DITHER_FLAG).apply {
             color = theme.numeralColor
             textAlign = Paint.Align.CENTER
             typeface = when (theme.numeralStyle) {
@@ -296,7 +297,7 @@ object ClockFaceRenderer {
         }
     }
 
-    fun renderDialBitmap(context: Context, theme: ClockTheme, sizePx: Int = WIDGET_BITMAP_SIZE_PX): Bitmap {
+    fun renderDialBitmap(context: Context, theme: ClockTheme, sizePx: Int = WIDGET_DIAL_SIZE_PX): Bitmap {
         val bitmap = Bitmap.createBitmap(sizePx, sizePx, Bitmap.Config.ARGB_8888)
         bitmap.density = (sizePx * 160) / 400
         val canvas = Canvas(bitmap)
@@ -305,7 +306,7 @@ object ClockFaceRenderer {
     }
 
     fun renderSingleHandBitmap(
-        sizePx: Int = WIDGET_BITMAP_SIZE_PX,
+        sizePx: Int = WIDGET_HAND_SIZE_PX,
         handIndex: Int,
         color: Int,
         strokeWidth1254: Float,
@@ -332,7 +333,7 @@ object ClockFaceRenderer {
         context: Context,
         customization: ClockCustomization,
         calendar: Calendar = Calendar.getInstance(),
-        sizePx: Int = 260
+        sizePx: Int = WIDGET_COMPOSITE_SIZE_PX
     ): Bitmap {
         val bitmap = Bitmap.createBitmap(sizePx, sizePx, Bitmap.Config.ARGB_8888)
         bitmap.density = (sizePx * 160) / 400

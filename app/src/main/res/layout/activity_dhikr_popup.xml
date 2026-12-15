@@ -60,6 +60,39 @@
             android:textColor="@color/text_secondary"
             android:textSize="12sp" />
 
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:orientation="horizontal">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_popup_scope_home"
+                style="@style/Widget.Material3.Button.OutlinedButton"
+                android:layout_width="0dp"
+                android:layout_height="34dp"
+                android:layout_marginEnd="4dp"
+                android:layout_weight="1"
+                android:insetTop="0dp"
+                android:insetBottom="0dp"
+                android:paddingHorizontal="6dp"
+                android:text="@string/dhikr_scope_home_only"
+                android:textSize="10sp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_popup_scope_anywhere"
+                style="@style/Widget.Material3.Button.OutlinedButton"
+                android:layout_width="0dp"
+                android:layout_height="34dp"
+                android:layout_marginStart="4dp"
+                android:layout_weight="1"
+                android:insetTop="0dp"
+                android:insetBottom="0dp"
+                android:paddingHorizontal="6dp"
+                android:text="@string/dhikr_scope_anywhere"
+                android:textSize="10sp" />
+        </LinearLayout>
+
         <ScrollView
             android:layout_width="match_parent"
             android:layout_height="0dp"
@@ -74,17 +107,36 @@
                 android:orientation="vertical" />
         </ScrollView>
 
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btn_popup_open_main"
+        <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="44dp"
+            android:layout_height="wrap_content"
             android:layout_marginTop="10dp"
-            android:backgroundTint="@color/gold_accent"
-            android:text="@string/popup_open_main_app"
-            android:textColor="@color/emerald_deep"
-            android:textSize="13sp"
-            android:textStyle="bold"
-            app:cornerRadius="12dp" />
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <ImageButton
+                android:id="@+id/btn_popup_tick_sound"
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:layout_marginEnd="8dp"
+                android:background="@drawable/bg_speaker_button_on"
+                android:contentDescription="@string/tick_toggle_cd"
+                android:padding="10dp"
+                android:scaleType="fitCenter"
+                android:src="@drawable/ic_speaker_on" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_popup_open_main"
+                android:layout_width="0dp"
+                android:layout_height="44dp"
+                android:layout_weight="1"
+                android:backgroundTint="@color/gold_accent"
+                android:text="@string/popup_open_main_app"
+                android:textColor="@color/emerald_deep"
+                android:textSize="13sp"
+                android:textStyle="bold"
+                app:cornerRadius="12dp" />
+        </LinearLayout>
 
     </LinearLayout>
 

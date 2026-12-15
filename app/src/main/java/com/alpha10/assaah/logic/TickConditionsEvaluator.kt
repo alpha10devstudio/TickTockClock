@@ -22,14 +22,23 @@ object TickConditionsEvaluator {
         return !keyguardManager.isKeyguardLocked
     }
 
-    fun canPlayTickSound(context: Context): Boolean {
-        if (!AsSaahPrefs.isTickSoundEnabled(context)) return false
-        if (AsSaahPrefs.getTickVolume(context) <= 0.01f) return false
+    fun isHomeWidgetReady(context: Context): Boolean {
         if (!hasActiveWidgets(context)) return false
         if (!isScreenInteractive(context)) return false
         if (!isDeviceUnlocked(context)) return false
         if (!HomeVisibilityTracker.isServiceConnected) return false
         if (!HomeVisibilityTracker.isHomeWidgetVisible) return false
         return true
+    }
+
+    fun canPlayTickSound(context: Context): Boolean {
+        if (!AsSaahPrefs.isTickSoundEnabled(context)) return false
+        if (AsSaahPrefs.getTickVolume(context) <= 0.01f) return false
+        return isHomeWidgetReady(context)
+    }
+
+    fun canPlayHomeScopedDhikr(context: Context): Boolean {
+        if (!AsSaahPrefs.isDhikrArmed(context)) return false
+        return isHomeWidgetReady(context)
     }
 }

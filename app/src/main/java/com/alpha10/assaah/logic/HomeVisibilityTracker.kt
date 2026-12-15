@@ -2,6 +2,9 @@ package com.alpha10.assaah.logic
 
 import android.content.Context
 import com.alpha10.assaah.audio.TickSoundEngine
+import com.alpha10.assaah.data.AsSaahPrefs
+import com.alpha10.assaah.data.DhikrPlaybackScope
+import com.alpha10.assaah.service.DhikrPlaybackService
 
 object HomeVisibilityTracker {
 
@@ -32,6 +35,16 @@ object HomeVisibilityTracker {
             TickSoundEngine.start(appContext)
         } else {
             TickSoundEngine.stop()
+        }
+
+        if (AsSaahPrefs.getDhikrPlaybackScope(appContext) == DhikrPlaybackScope.HOME_WIDGET_ONLY &&
+            AsSaahPrefs.isDhikrArmed(appContext)
+        ) {
+            if (TickConditionsEvaluator.canPlayHomeScopedDhikr(appContext)) {
+                DhikrPlaybackService.resumeOrStartForHome(appContext)
+            } else {
+                DhikrPlaybackService.pauseForHomeHide(appContext)
+            }
         }
     }
 }

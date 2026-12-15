@@ -15,7 +15,7 @@ import java.util.Calendar
 
 object WidgetSecondHandRenderer {
 
-    private const val BITMAP_SIZE_PX = 260
+    private const val BITMAP_SIZE_PX = 400
 
     fun renderSecondHandBitmap(context: Context, calendar: Calendar = Calendar.getInstance()): Bitmap? {
         val secondDrawable = ContextCompat.getDrawable(context, R.drawable.clock_second) ?: return null
