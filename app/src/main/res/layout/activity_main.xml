@@ -315,9 +315,9 @@
                         android:layout_width="36dp"
                         android:layout_height="36dp"
                         android:background="@drawable/bg_speaker_button_on"
-                        android:contentDescription="@string/speaker_toggle_cd"
+                        android:contentDescription="@string/tick_toggle_cd"
                         android:padding="8dp"
-                        android:src="@drawable/ic_speaker_on" />
+                        android:src="@drawable/ic_tick_sound_on" />
 
                     <LinearLayout
                         android:layout_width="0dp"

@@ -256,7 +256,7 @@ class DhikrPopupActivity : AppCompatActivity() {
 
         val tickEnabled = AsSaahPrefs.isTickSoundEnabled(this)
         btnPopupTickSound.setImageResource(
-            if (tickEnabled) R.drawable.ic_speaker_on else R.drawable.ic_speaker_off
+            if (tickEnabled) R.drawable.ic_tick_sound_on else R.drawable.ic_tick_sound_off
         )
         btnPopupTickSound.setBackgroundResource(
             if (tickEnabled) R.drawable.bg_speaker_button_on else R.drawable.bg_speaker_button_off

@@ -66,11 +66,13 @@
     <string name="notification_playing_prefix">চলছে • As-Sa\'ah</string>
     <string name="dhikr_scope_title">জিকির ও ৯৯ নাম কখন বাজবে?</string>
     <string name="dhikr_scope_home_only">১. শুধু হোম স্ক্রিনে উইজেট থাকলে</string>
-    <string name="dhikr_scope_anywhere">২. যেকোনো অবস্থায় (নোটিফিকেশন কন্ট্রোলসহ)</string>
+    <string name="dhikr_scope_anywhere">২. যেকোনো অবস্থায়</string>
     <string name="dhikr_scope_home_waiting">সক্রিয় (হোম স্ক্রিনে উইজেট দেখলেই বাজবে)</string>
     <string name="dhikr_scope_guard_warning">হোম স্ক্রিন মোডের জন্য নিচে ভিজিবিলিটি গার্ড চালু করুন</string>
     <string name="dhikr_toggle_cd">দোয়া-জিকির চালু বা বন্ধ করুন</string>
     <string name="tick_toggle_cd">ঘড়ির টিক টিক শব্দ চালু বা বন্ধ করুন</string>
+    <string name="theme_toggle_cd">ঘড়ির থিম পরিবর্তন করুন</string>
+    <string name="toast_theme_switched">থিম: %1$s</string>
     <string name="popup_tick_sound_short">ঘড়ির সাউন্ড</string>
     <string name="toast_enable_visibility_tick">ঘড়ির টিক টিক শব্দের জন্য অ্যাপ থেকে ভিজিবিলিটি গার্ড চালু করুন</string>
 </resources>

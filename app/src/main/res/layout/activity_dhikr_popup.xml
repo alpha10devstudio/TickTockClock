@@ -60,37 +60,50 @@
             android:textColor="@color/text_secondary"
             android:textSize="12sp" />
 
-        <LinearLayout
+        <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
+            android:text="@string/dhikr_scope_title"
+            android:textColor="@color/text_primary"
+            android:textSize="12sp"
+            android:textStyle="bold" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
             android:orientation="horizontal">
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btn_popup_scope_home"
                 style="@style/Widget.Material3.Button.OutlinedButton"
                 android:layout_width="0dp"
-                android:layout_height="34dp"
+                android:layout_height="wrap_content"
                 android:layout_marginEnd="4dp"
                 android:layout_weight="1"
                 android:insetTop="0dp"
                 android:insetBottom="0dp"
-                android:paddingHorizontal="6dp"
+                android:minHeight="36dp"
+                android:paddingHorizontal="8dp"
+                android:paddingVertical="5dp"
                 android:text="@string/dhikr_scope_home_only"
-                android:textSize="10sp" />
+                android:textSize="11sp" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btn_popup_scope_anywhere"
                 style="@style/Widget.Material3.Button.OutlinedButton"
                 android:layout_width="0dp"
-                android:layout_height="34dp"
+                android:layout_height="wrap_content"
                 android:layout_marginStart="4dp"
                 android:layout_weight="1"
                 android:insetTop="0dp"
                 android:insetBottom="0dp"
-                android:paddingHorizontal="6dp"
+                android:minHeight="36dp"
+                android:paddingHorizontal="8dp"
+                android:paddingVertical="5dp"
                 android:text="@string/dhikr_scope_anywhere"
-                android:textSize="10sp" />
+                android:textSize="11sp" />
         </LinearLayout>
 
         <ScrollView
@@ -123,7 +136,7 @@
                 android:contentDescription="@string/tick_toggle_cd"
                 android:padding="10dp"
                 android:scaleType="fitCenter"
-                android:src="@drawable/ic_speaker_on" />
+                android:src="@drawable/ic_tick_sound_on" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btn_popup_open_main"

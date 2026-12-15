@@ -1,0 +1,25 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <!-- Mini clock dial ring -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M8.5,5.5A6.5,6.5 0 1,0 8.5,18.5A6.5,6.5 0 1,0 8.5,5.5ZM8.5,7.4A4.6,4.6 0 1,1 8.5,16.6A4.6,4.6 0 1,1 8.5,7.4Z" />
+    <!-- Clock hands inside -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M7.7,8.4H9.3V11.2H11.8V12.8H7.7Z" />
+    <!-- Tick sound waves -->
+    <path
+        android:pathData="M16.8,9.2C18.0,10.2 18.0,13.8 16.8,14.8"
+        android:strokeWidth="2"
+        android:strokeColor="#FFFFFF"
+        android:strokeLineCap="round" />
+    <path
+        android:pathData="M19.3,7.0C21.6,9.5 21.6,14.5 19.3,17.0"
+        android:strokeWidth="2"
+        android:strokeColor="#FFFFFF"
+        android:strokeLineCap="round" />
+</vector>

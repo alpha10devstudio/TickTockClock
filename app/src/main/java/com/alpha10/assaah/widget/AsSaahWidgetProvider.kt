@@ -19,6 +19,7 @@ import com.alpha10.assaah.data.ClockCustomization
 import com.alpha10.assaah.data.DhikrPlaybackScope
 import com.alpha10.assaah.logic.HomeVisibilityTracker
 import com.alpha10.assaah.service.DhikrPlaybackService
+import com.alpha10.assaah.theme.ClockTheme
 import com.alpha10.assaah.ui.ClockFaceRenderer
 
 class AsSaahWidgetProvider : AppWidgetProvider() {
@@ -85,6 +86,22 @@ class AsSaahWidgetProvider : AppWidgetProvider() {
                 }
             }
 
+            ACTION_CYCLE_THEME -> {
+                val themes = ClockTheme.entries
+                val current = AsSaahPrefs.getCustomization(context).theme
+                val next = themes[(themes.indexOf(current) + 1) % themes.size]
+                AsSaahPrefs.setTheme(context, next)
+                refreshAllWidgets(context)
+                context.sendBroadcast(
+                    Intent(ACTION_THEME_CHANGED).setPackage(context.packageName)
+                )
+                Toast.makeText(
+                    context.applicationContext,
+                    context.getString(R.string.toast_theme_switched, next.displayName),
+                    Toast.LENGTH_SHORT
+                ).show()
+            }
+
             ACTION_REFRESH_WIDGETS,
             Intent.ACTION_TIME_CHANGED,
             Intent.ACTION_TIMEZONE_CHANGED -> {
@@ -97,7 +114,9 @@ class AsSaahWidgetProvider : AppWidgetProvider() {
     companion object {
         const val ACTION_TOGGLE_DHIKR = "com.alpha10.assaah.ACTION_TOGGLE_DHIKR"
         const val ACTION_TOGGLE_TICK_SOUND = "com.alpha10.assaah.ACTION_TOGGLE_TICK_SOUND"
+        const val ACTION_CYCLE_THEME = "com.alpha10.assaah.ACTION_CYCLE_THEME"
         const val ACTION_TICK_STATE_CHANGED = "com.alpha10.assaah.ACTION_TICK_STATE_CHANGED"
+        const val ACTION_THEME_CHANGED = "com.alpha10.assaah.ACTION_THEME_CHANGED"
         const val ACTION_REFRESH_WIDGETS = "com.alpha10.assaah.ACTION_REFRESH_WIDGETS"
 
         fun getWidgetIds(context: Context): IntArray {
@@ -141,8 +160,27 @@ class AsSaahWidgetProvider : AppWidgetProvider() {
 
             applyThemeAndHandsToRemoteViews(context, views, customization)
 
+            // Top-left button: cycles through the 12 clock themes
+            views.setImageViewResource(R.id.btn_widget_theme, R.drawable.ic_theme_palette)
+            views.setInt(R.id.btn_widget_theme, "setBackgroundResource", R.drawable.bg_speaker_button_on)
+            views.setContentDescription(
+                R.id.btn_widget_theme,
+                context.getString(R.string.theme_toggle_cd)
+            )
+
+            val themeIntent = Intent(context, AsSaahWidgetProvider::class.java).apply {
+                action = ACTION_CYCLE_THEME
+            }
+            val themePendingIntent = PendingIntent.getBroadcast(
+                context,
+                1005,
+                themeIntent,
+                PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+            )
+            views.setOnClickPendingIntent(R.id.btn_widget_theme, themePendingIntent)
+
             // Top-right button: toggles Dua-Dhikr / Tasbih / 99 Names playback
-            val dhikrIconRes = if (isDhikrPlaying) R.drawable.ic_stop else R.drawable.ic_play
+            val dhikrIconRes = if (isDhikrPlaying) R.drawable.ic_dhikr_stop else R.drawable.ic_dhikr_play
             val dhikrBgRes = if (isDhikrPlaying) R.drawable.bg_speaker_button_on else R.drawable.bg_speaker_button_off
             views.setImageViewResource(R.id.btn_widget_dhikr_toggle, dhikrIconRes)
             views.setInt(R.id.btn_widget_dhikr_toggle, "setBackgroundResource", dhikrBgRes)
@@ -162,8 +200,8 @@ class AsSaahWidgetProvider : AppWidgetProvider() {
             )
             views.setOnClickPendingIntent(R.id.btn_widget_dhikr_toggle, dhikrPendingIntent)
 
-            // Bottom-right speaker button: toggles Clock Tick-Tick Sound independently
-            val speakerIconRes = if (isTickEnabled) R.drawable.ic_speaker_on else R.drawable.ic_speaker_off
+            // Bottom-right button: toggles Clock Tick-Tick Sound independently
+            val speakerIconRes = if (isTickEnabled) R.drawable.ic_tick_sound_on else R.drawable.ic_tick_sound_off
             val speakerBgRes = if (isTickEnabled) R.drawable.bg_speaker_button_on else R.drawable.bg_speaker_button_off
             views.setImageViewResource(R.id.btn_widget_speaker, speakerIconRes)
             views.setInt(R.id.btn_widget_speaker, "setBackgroundResource", speakerBgRes)

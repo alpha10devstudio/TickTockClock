@@ -3,7 +3,11 @@
     android:height="24dp"
     android:viewportWidth="24"
     android:viewportHeight="24">
+    <!-- Tasbih-bead bullet list -->
     <path
         android:fillColor="#FFFFFF"
-        android:pathData="M4,6h2v2H4V6zM4,11h2v2H4v-2zM4,16h2v2H4v-2zM8,6h12v2H8V6zM8,11h12v2H8v-2zM8,16h12v2H8v-2z" />
+        android:pathData="M5.2,4.9A1.6,1.6 0 1,0 5.2,8.1A1.6,1.6 0 1,0 5.2,4.9ZM5.2,10.4A1.6,1.6 0 1,0 5.2,13.6A1.6,1.6 0 1,0 5.2,10.4ZM5.2,15.9A1.6,1.6 0 1,0 5.2,19.1A1.6,1.6 0 1,0 5.2,15.9Z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M9.5,5.4H19.5A1.1,1.1 0 0,1 19.5,7.6H9.5A1.1,1.1 0 0,1 9.5,5.4ZM9.5,10.9H19.5A1.1,1.1 0 0,1 19.5,13.1H9.5A1.1,1.1 0 0,1 9.5,10.9ZM9.5,16.4H19.5A1.1,1.1 0 0,1 19.5,18.6H9.5A1.1,1.1 0 0,1 9.5,16.4Z" />
 </vector>

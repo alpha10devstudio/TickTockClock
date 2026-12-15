@@ -1,0 +1,20 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <!-- Mini clock dial ring -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M8.5,5.5A6.5,6.5 0 1,0 8.5,18.5A6.5,6.5 0 1,0 8.5,5.5ZM8.5,7.4A4.6,4.6 0 1,1 8.5,16.6A4.6,4.6 0 1,1 8.5,7.4Z" />
+    <!-- Clock hands inside -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M7.7,8.4H9.3V11.2H11.8V12.8H7.7Z" />
+    <!-- Mute cross -->
+    <path
+        android:pathData="M16.6,9.5L21.4,14.5M21.4,9.5L16.6,14.5"
+        android:strokeWidth="2.1"
+        android:strokeColor="#FFFFFF"
+        android:strokeLineCap="round" />
+</vector>

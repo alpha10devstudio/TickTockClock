@@ -148,6 +148,11 @@ class MainActivity : AppCompatActivity() {
             when (intent.action) {
                 DhikrPlaybackService.ACTION_STATE_CHANGED -> refreshDhikrSectionUi()
                 AsSaahWidgetProvider.ACTION_TICK_STATE_CHANGED -> refreshTickSoundUi()
+                AsSaahWidgetProvider.ACTION_THEME_CHANGED -> {
+                    analogClockView.applyCustomization(AsSaahPrefs.getCustomization(this@MainActivity))
+                    refreshThemeSelectionUi()
+                    refreshHandCustomizerUi()
+                }
                 else -> analogClockView.refreshNow()
             }
         }
@@ -526,7 +531,7 @@ class MainActivity : AppCompatActivity() {
         seekTickVolume.progress = volumePercent
         suppressSeekCallback = false
 
-        ivSpeakerIcon.setImageResource(if (enabled) R.drawable.ic_speaker_on else R.drawable.ic_speaker_off)
+        ivSpeakerIcon.setImageResource(if (enabled) R.drawable.ic_tick_sound_on else R.drawable.ic_tick_sound_off)
         ivSpeakerIcon.setBackgroundResource(
             if (enabled) R.drawable.bg_speaker_button_on else R.drawable.bg_speaker_button_off
         )
@@ -863,6 +868,7 @@ class MainActivity : AppCompatActivity() {
             addAction(Intent.ACTION_DATE_CHANGED)
             addAction(DhikrPlaybackService.ACTION_STATE_CHANGED)
             addAction(AsSaahWidgetProvider.ACTION_TICK_STATE_CHANGED)
+            addAction(AsSaahWidgetProvider.ACTION_THEME_CHANGED)
         }
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             registerReceiver(stateUpdateReceiver, filter, Context.RECEIVER_NOT_EXPORTED)
