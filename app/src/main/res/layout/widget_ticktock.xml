@@ -23,6 +23,15 @@
         android:importantForAccessibility="no"
         android:scaleType="fitCenter" />
 
+    <ImageView
+        android:id="@+id/widget_custom_clock_canvas"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_gravity="center"
+        android:importantForAccessibility="no"
+        android:scaleType="fitCenter"
+        android:visibility="gone" />
+
     <ImageButton
         android:id="@+id/btn_widget_speaker"
         android:layout_width="36dp"

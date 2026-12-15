@@ -10,6 +10,8 @@ import android.util.AttributeSet
 import android.view.View
 import androidx.core.content.ContextCompat
 import com.alpha10.ticktock.R
+import com.alpha10.ticktock.data.ClockCustomization
+import com.alpha10.ticktock.data.TickTockPrefs
 import com.alpha10.ticktock.logic.ClockAngleCalculator
 import java.util.Calendar
 import kotlin.math.min
@@ -25,8 +27,12 @@ class AnalogClockView @JvmOverloads constructor(
     private val minuteDrawable: Drawable? = ContextCompat.getDrawable(context, R.drawable.clock_minute)
     private val secondDrawable: Drawable? = ContextCompat.getDrawable(context, R.drawable.clock_second)
 
+    private var customization: ClockCustomization = TickTockPrefs.getCustomization(context)
     private val mainHandler = Handler(Looper.getMainLooper())
     private var isTicking = false
+    private var drawLeft = 0
+    private var drawTop = 0
+    private var drawSize = 0
     private var pivotX = 0f
     private var pivotY = 0f
 
@@ -41,49 +47,96 @@ class AnalogClockView @JvmOverloads constructor(
         }
     }
 
+    fun applyCustomization(newCustomization: ClockCustomization) {
+        customization = newCustomization
+        invalidate()
+    }
+
     override fun onSizeChanged(w: Int, h: Int, oldw: Int, oldh: Int) {
         super.onSizeChanged(w, h, oldw, oldh)
-        val size = min(w, h)
-        val left = (w - size) / 2
-        val top = (h - size) / 2
-        val right = left + size
-        val bottom = top + size
+        drawSize = min(w, h)
+        drawLeft = (w - drawSize) / 2
+        drawTop = (h - drawSize) / 2
+        val right = drawLeft + drawSize
+        val bottom = drawTop + drawSize
 
         pivotX = w / 2f
         pivotY = h / 2f
 
-        dialDrawable?.setBounds(left, top, right, bottom)
-        hourDrawable?.setBounds(left, top, right, bottom)
-        minuteDrawable?.setBounds(left, top, right, bottom)
-        secondDrawable?.setBounds(left, top, right, bottom)
+        dialDrawable?.setBounds(drawLeft, drawTop, right, bottom)
+        hourDrawable?.setBounds(drawLeft, drawTop, right, bottom)
+        minuteDrawable?.setBounds(drawLeft, drawTop, right, bottom)
+        secondDrawable?.setBounds(drawLeft, drawTop, right, bottom)
     }
 
     override fun onDraw(canvas: Canvas) {
         super.onDraw(canvas)
+        if (drawSize <= 0) return
+
         val now = Calendar.getInstance()
         val angles = ClockAngleCalculator.calculate(now, smoothSeconds = false)
 
-        dialDrawable?.draw(canvas)
+        ClockFaceRenderer.drawDial(
+            canvas = canvas,
+            left = drawLeft,
+            top = drawTop,
+            size = drawSize,
+            context = context,
+            theme = customization.theme,
+            cachedDefaultDial = dialDrawable
+        )
 
-        hourDrawable?.let { hand ->
-            canvas.save()
-            canvas.rotate(angles.hourDegrees, pivotX, pivotY)
-            hand.draw(canvas)
-            canvas.restore()
-        }
-
-        minuteDrawable?.let { hand ->
-            canvas.save()
-            canvas.rotate(angles.minuteDegrees, pivotX, pivotY)
-            hand.draw(canvas)
-            canvas.restore()
-        }
-
-        secondDrawable?.let { hand ->
-            canvas.save()
-            canvas.rotate(angles.secondDegrees, pivotX, pivotY)
-            hand.draw(canvas)
-            canvas.restore()
+        if (customization.isPureDefaultXmlMode) {
+            hourDrawable?.let { hand ->
+                canvas.save()
+                canvas.rotate(angles.hourDegrees, pivotX, pivotY)
+                hand.draw(canvas)
+                canvas.restore()
+            }
+            minuteDrawable?.let { hand ->
+                canvas.save()
+                canvas.rotate(angles.minuteDegrees, pivotX, pivotY)
+                hand.draw(canvas)
+                canvas.restore()
+            }
+            secondDrawable?.let { hand ->
+                canvas.save()
+                canvas.rotate(angles.secondDegrees, pivotX, pivotY)
+                hand.draw(canvas)
+                canvas.restore()
+            }
+        } else {
+            ClockFaceRenderer.drawHand(
+                canvas = canvas,
+                left = drawLeft,
+                top = drawTop,
+                size = drawSize,
+                handIndex = 0,
+                color = customization.effectiveHourColor,
+                strokeWidth1254 = customization.effectiveHourWidth,
+                angleDegrees = angles.hourDegrees
+            )
+            ClockFaceRenderer.drawHand(
+                canvas = canvas,
+                left = drawLeft,
+                top = drawTop,
+                size = drawSize,
+                handIndex = 1,
+                color = customization.effectiveMinuteColor,
+                strokeWidth1254 = customization.effectiveMinuteWidth,
+                angleDegrees = angles.minuteDegrees
+            )
+            ClockFaceRenderer.drawHand(
+                canvas = canvas,
+                left = drawLeft,
+                top = drawTop,
+                size = drawSize,
+                handIndex = 2,
+                color = customization.effectiveSecondColor,
+                strokeWidth1254 = customization.effectiveSecondWidth,
+                angleDegrees = angles.secondDegrees,
+                capColor = customization.effectiveSecondColor
+            )
         }
     }
 
@@ -103,6 +156,7 @@ class AnalogClockView @JvmOverloads constructor(
     }
 
     fun refreshNow() {
+        customization = TickTockPrefs.getCustomization(context)
         invalidate()
         onSecondTickListener?.invoke(Calendar.getInstance())
     }

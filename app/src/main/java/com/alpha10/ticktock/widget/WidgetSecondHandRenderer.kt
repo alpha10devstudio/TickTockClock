@@ -8,12 +8,14 @@ import android.os.Build
 import android.widget.RemoteViews
 import androidx.core.content.ContextCompat
 import com.alpha10.ticktock.R
+import com.alpha10.ticktock.data.TickTockPrefs
 import com.alpha10.ticktock.logic.ClockAngleCalculator
+import com.alpha10.ticktock.ui.ClockFaceRenderer
 import java.util.Calendar
 
 object WidgetSecondHandRenderer {
 
-    private const val BITMAP_SIZE_PX = 280
+    private const val BITMAP_SIZE_PX = 260
 
     fun renderSecondHandBitmap(context: Context, calendar: Calendar = Calendar.getInstance()): Bitmap? {
         val secondDrawable = ContextCompat.getDrawable(context, R.drawable.clock_second) ?: return null
@@ -32,11 +34,18 @@ object WidgetSecondHandRenderer {
 
     fun updateSecondHandOverlayIfLegacy(context: Context, appWidgetIds: IntArray) {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S || appWidgetIds.isEmpty()) return
-        val bitmap = renderSecondHandBitmap(context) ?: return
+        val customization = TickTockPrefs.getCustomization(context)
         val manager = AppWidgetManager.getInstance(context)
-        val partialViews = RemoteViews(context.packageName, R.layout.widget_ticktock).apply {
-            setImageViewBitmap(R.id.widget_second_hand_overlay, bitmap)
+        val partialViews = RemoteViews(context.packageName, R.layout.widget_ticktock)
+
+        if (customization.isPureDefaultXmlMode) {
+            val bitmap = renderSecondHandBitmap(context) ?: return
+            partialViews.setImageViewBitmap(R.id.widget_second_hand_overlay, bitmap)
+        } else {
+            val composite = ClockFaceRenderer.renderCompositeClockBitmap(context, customization)
+            partialViews.setImageViewBitmap(R.id.widget_custom_clock_canvas, composite)
         }
+
         for (appWidgetId in appWidgetIds) {
             manager.partiallyUpdateAppWidget(appWidgetId, partialViews)
         }

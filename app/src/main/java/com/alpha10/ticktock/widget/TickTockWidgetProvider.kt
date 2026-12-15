@@ -6,13 +6,18 @@ import android.appwidget.AppWidgetProvider
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
+import android.graphics.drawable.Icon
 import android.os.Build
+import android.view.View
 import android.widget.RemoteViews
 import android.widget.Toast
 import com.alpha10.ticktock.MainActivity
 import com.alpha10.ticktock.R
+import com.alpha10.ticktock.data.ClockCustomization
 import com.alpha10.ticktock.data.TickTockPrefs
 import com.alpha10.ticktock.logic.HomeVisibilityTracker
+import com.alpha10.ticktock.theme.ClockTheme
+import com.alpha10.ticktock.ui.ClockFaceRenderer
 
 class TickTockWidgetProvider : AppWidgetProvider() {
 
@@ -88,15 +93,22 @@ class TickTockWidgetProvider : AppWidgetProvider() {
             appWidgetIds: IntArray
         ) {
             val isSpeakerOn = TickTockPrefs.isSpeakerEnabled(context)
+            val customization = TickTockPrefs.getCustomization(context)
 
             for (appWidgetId in appWidgetIds) {
-                val views = buildRemoteViews(context, isSpeakerOn)
+                val views = buildRemoteViews(context, isSpeakerOn, customization)
                 appWidgetManager.updateAppWidget(appWidgetId, views)
             }
         }
 
-        private fun buildRemoteViews(context: Context, isSpeakerOn: Boolean): RemoteViews {
+        private fun buildRemoteViews(
+            context: Context,
+            isSpeakerOn: Boolean,
+            customization: ClockCustomization
+        ): RemoteViews {
             val views = RemoteViews(context.packageName, R.layout.widget_ticktock)
+
+            applyThemeAndHandsToRemoteViews(context, views, customization)
 
             val speakerIconRes = if (isSpeakerOn) R.drawable.ic_speaker_on else R.drawable.ic_speaker_off
             val speakerBgRes = if (isSpeakerOn) R.drawable.bg_speaker_button_on else R.drawable.bg_speaker_button_off
@@ -107,12 +119,6 @@ class TickTockWidgetProvider : AppWidgetProvider() {
             views.setImageViewResource(R.id.btn_widget_speaker, speakerIconRes)
             views.setInt(R.id.btn_widget_speaker, "setBackgroundResource", speakerBgRes)
             views.setContentDescription(R.id.btn_widget_speaker, speakerLabel)
-
-            if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S) {
-                WidgetSecondHandRenderer.renderSecondHandBitmap(context)?.let { bitmap ->
-                    views.setImageViewBitmap(R.id.widget_second_hand_overlay, bitmap)
-                }
-            }
 
             val toggleIntent = Intent(context, TickTockWidgetProvider::class.java).apply {
                 action = ACTION_TOGGLE_SPEAKER
@@ -137,6 +143,89 @@ class TickTockWidgetProvider : AppWidgetProvider() {
             views.setOnClickPendingIntent(R.id.widget_root, openAppPendingIntent)
 
             return views
+        }
+
+        private fun applyThemeAndHandsToRemoteViews(
+            context: Context,
+            views: RemoteViews,
+            customization: ClockCustomization
+        ) {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                if (customization.isPureDefaultXmlMode) {
+                    views.setIcon(
+                        R.id.widget_analog_clock,
+                        "setDial",
+                        Icon.createWithResource(context, R.drawable.clock_dial)
+                    )
+                    views.setIcon(
+                        R.id.widget_analog_clock,
+                        "setHandHour",
+                        Icon.createWithResource(context, R.drawable.clock_hour)
+                    )
+                    views.setIcon(
+                        R.id.widget_analog_clock,
+                        "setHandMinute",
+                        Icon.createWithResource(context, R.drawable.clock_minute)
+                    )
+                    views.setIcon(
+                        R.id.widget_analog_clock,
+                        "setHandSecond",
+                        Icon.createWithResource(context, R.drawable.clock_second)
+                    )
+                } else {
+                    val dialIcon = if (customization.theme == ClockTheme.ISLAMIC_DEFAULT) {
+                        Icon.createWithResource(context, R.drawable.clock_dial)
+                    } else {
+                        Icon.createWithBitmap(
+                            ClockFaceRenderer.renderDialBitmap(context, customization.theme, 240)
+                        )
+                    }
+                    val hourIcon = Icon.createWithBitmap(
+                        ClockFaceRenderer.renderSingleHandBitmap(
+                            sizePx = 180,
+                            handIndex = 0,
+                            color = customization.effectiveHourColor,
+                            strokeWidth1254 = customization.effectiveHourWidth
+                        )
+                    )
+                    val minuteIcon = Icon.createWithBitmap(
+                        ClockFaceRenderer.renderSingleHandBitmap(
+                            sizePx = 180,
+                            handIndex = 1,
+                            color = customization.effectiveMinuteColor,
+                            strokeWidth1254 = customization.effectiveMinuteWidth
+                        )
+                    )
+                    val secondIcon = Icon.createWithBitmap(
+                        ClockFaceRenderer.renderSingleHandBitmap(
+                            sizePx = 180,
+                            handIndex = 2,
+                            color = customization.effectiveSecondColor,
+                            strokeWidth1254 = customization.effectiveSecondWidth,
+                            capColor = customization.effectiveSecondColor
+                        )
+                    )
+                    views.setIcon(R.id.widget_analog_clock, "setDial", dialIcon)
+                    views.setIcon(R.id.widget_analog_clock, "setHandHour", hourIcon)
+                    views.setIcon(R.id.widget_analog_clock, "setHandMinute", minuteIcon)
+                    views.setIcon(R.id.widget_analog_clock, "setHandSecond", secondIcon)
+                }
+            } else {
+                if (customization.isPureDefaultXmlMode) {
+                    views.setViewVisibility(R.id.widget_analog_clock, View.VISIBLE)
+                    views.setViewVisibility(R.id.widget_second_hand_overlay, View.VISIBLE)
+                    views.setViewVisibility(R.id.widget_custom_clock_canvas, View.GONE)
+                    WidgetSecondHandRenderer.renderSecondHandBitmap(context)?.let { bitmap ->
+                        views.setImageViewBitmap(R.id.widget_second_hand_overlay, bitmap)
+                    }
+                } else {
+                    views.setViewVisibility(R.id.widget_analog_clock, View.GONE)
+                    views.setViewVisibility(R.id.widget_second_hand_overlay, View.GONE)
+                    views.setViewVisibility(R.id.widget_custom_clock_canvas, View.VISIBLE)
+                    val composite = ClockFaceRenderer.renderCompositeClockBitmap(context, customization)
+                    views.setImageViewBitmap(R.id.widget_custom_clock_canvas, composite)
+                }
+            }
         }
     }
 }

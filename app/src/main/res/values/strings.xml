@@ -4,7 +4,7 @@
     <string name="app_full_name">TickTock – Analog Clock</string>
     <string name="app_subtitle">Analog Clock &amp; Widget</string>
     <string name="widget_name">TickTock Analog Clock</string>
-    <string name="widget_description">Real-time Analog Clock widget with optional Home Screen tick sound.</string>
+    <string name="widget_description">Real-time Analog Clock widget with customizable themes, hands, and Home Screen tick sound.</string>
     <string name="widget_accessibility_marker">TickTock Analog Clock Widget</string>
     <string name="speaker_toggle_cd">Toggle analog clock tick sound</string>
     <string name="speaker_on_label">Widget Sound: ON</string>
@@ -24,4 +24,17 @@
     <string name="add_widget_button">Add Widget to Home Screen</string>
     <string name="add_widget_manual_hint">Long-press your Home Screen → Widgets → TickTock Analog Clock.</string>
     <string name="toast_enable_visibility">Speaker ON — Enable "TickTock Home Visibility" in TickTock app for Home Screen sound.</string>
+    <string name="themes_card_title">Clock &amp; Widget Themes (12 Styles)</string>
+    <string name="themes_card_subtitle">Applies live to both app clock and Home Screen widget</string>
+    <string name="customize_hands_title">Customize Clock Hands</string>
+    <string name="hand_hour">Hour</string>
+    <string name="hand_minute">Minute</string>
+    <string name="hand_second">Second</string>
+    <string name="hand_color_label">Hand Color</string>
+    <string name="hand_thickness_label">Hand Thickness: %1$d</string>
+    <string name="custom_color_button">Custom</string>
+    <string name="reset_hands_button">Reset Hands to Theme Default</string>
+    <string name="custom_color_dialog_title">Pick Custom Hand Color</string>
+    <string name="apply_label">Apply</string>
+    <string name="cancel_label">Cancel</string>
 </resources>
