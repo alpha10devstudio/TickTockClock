@@ -1,4 +1,4 @@
-name: Build TickTock Android APK
+name: Build As-Sa'ah Android APK
 
 on:
   push:
@@ -62,13 +62,13 @@ jobs:
       - name: Upload Signed Release APK
         uses: actions/upload-artifact@v4
         with:
-          name: TickTock-release-apk
+          name: AsSaah-release-apk
           path: app/build/outputs/apk/release/app-release.apk
           if-no-files-found: warn
 
       - name: Upload Debug APK
         uses: actions/upload-artifact@v4
         with:
-          name: TickTock-debug-apk
+          name: AsSaah-debug-apk
           path: app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error

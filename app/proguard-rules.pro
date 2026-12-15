@@ -1,4 +1,5 @@
-# Keep TickTock AppWidgetProvider and AccessibilityService entry points
--keep class com.alpha10.ticktock.widget.TickTockWidgetProvider { *; }
--keep class com.alpha10.ticktock.service.TickTockHomeVisibilityService { *; }
--keep class com.alpha10.ticktock.receiver.SystemStateReceiver { *; }
+# Keep As-Sa'ah AppWidgetProvider, Services, and Receivers
+-keep class com.alpha10.assaah.widget.AsSaahWidgetProvider { *; }
+-keep class com.alpha10.assaah.service.AsSaahHomeVisibilityService { *; }
+-keep class com.alpha10.assaah.service.DhikrPlaybackService { *; }
+-keep class com.alpha10.assaah.receiver.SystemStateReceiver { *; }

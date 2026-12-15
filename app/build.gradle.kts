@@ -4,17 +4,22 @@ plugins {
 }
 
 android {
-    namespace = "com.alpha10.ticktock"
+    namespace = "com.alpha10.assaah"
     compileSdk = 35
 
     defaultConfig {
-        applicationId = "com.alpha10.ticktock"
+        applicationId = "com.alpha10.assaah"
         minSdk = 24
         targetSdk = 35
         versionCode = 1
         versionName = "1.0.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+    }
+
+    androidResources {
+        noCompress += "mp3"
+        noCompress += "wav"
     }
 
     val keystorePath = System.getenv("ANDROID_KEYSTORE_PATH")
@@ -67,4 +72,5 @@ dependencies {
     implementation("com.google.android.material:material:1.12.0")
 
     testImplementation("junit:junit:4.13.2")
+    testImplementation("org.json:json:20240303")
 }

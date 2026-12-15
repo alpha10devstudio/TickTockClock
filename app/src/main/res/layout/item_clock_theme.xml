@@ -19,7 +19,7 @@
         android:orientation="vertical"
         android:padding="10dp">
 
-        <com.alpha10.ticktock.ui.ThemePreviewView
+        <com.alpha10.assaah.ui.ThemePreviewView
             android:id="@+id/theme_preview_view"
             android:layout_width="76dp"
             android:layout_height="76dp" />

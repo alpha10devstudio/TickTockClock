@@ -1,0 +1,232 @@
+{
+  "meta": {
+    "appName": "As-Sa'ah",
+    "packageName": "com.alpha10.assaah",
+    "version": 1,
+    "totalPresets": 17,
+    "sourceManifest": "dhikr_and_names.json",
+    "breathKeyword": "[breath]",
+    "breathDurationMs": 450
+  },
+  "soundSettings": {
+    "defaultGapMs": 1200,
+    "minGapMs": 0,
+    "maxGapMs": 5000,
+    "tickEnabledDefault": true,
+    "tickVolumeDefault": 0.65,
+    "dhikrVolumeDefault": 1.0
+  },
+  "tahlil100Pattern": {
+    "id": "tahlil_100_pattern",
+    "titleBn": "১০০ বারের তাহলিল প্যাটার্ন (৯৯ + ১)",
+    "baseItemId": "dhikr_01_la_ilaha_illallah",
+    "baseAudio": "audio/dhikr/01_la_ilaha_illallah.mp3",
+    "baseCount": 99,
+    "finalItemId": "dhikr_02_kalima_tayyiba",
+    "finalAudio": "audio/dhikr/02_kalima_tayyiba.mp3",
+    "finalCount": 1
+  },
+  "presets": [
+    {
+      "index": 1,
+      "id": "preset_01_la_ilaha_illallah",
+      "type": "single_loop",
+      "itemId": "dhikr_01_la_ilaha_illallah",
+      "titleBn": "লা ইলাহা ইল্লাল্লাহ (তাহলিল)",
+      "subtitle": "তাওহিদ জিকির (১০০-বার প্যাটার্ন সাপোর্টসহ)",
+      "supportsTahlil100": true,
+      "audio": "audio/dhikr/01_la_ilaha_illallah.mp3"
+    },
+    {
+      "index": 2,
+      "id": "preset_02_kalima_tayyiba",
+      "type": "single_loop",
+      "itemId": "dhikr_02_kalima_tayyiba",
+      "titleBn": "কালিমা তাইয়্যিবা",
+      "subtitle": "লা ইলাহা ইল্লাল্লাহু মুহাম্মাদুর রাসূলুল্লাহ (সা.)",
+      "audio": "audio/dhikr/02_kalima_tayyiba.mp3"
+    },
+    {
+      "index": 3,
+      "id": "preset_03_subhanallah",
+      "type": "single_loop",
+      "itemId": "dhikr_03_subhanallah",
+      "titleBn": "সুবহানাল্লাহ",
+      "subtitle": "তাসবিহ — আল্লাহর পবিত্রতা ঘোষণা",
+      "audio": "audio/dhikr/03_subhanallah.mp3"
+    },
+    {
+      "index": 4,
+      "id": "preset_04_alhamdulillah",
+      "type": "single_loop",
+      "itemId": "dhikr_04_alhamdulillah",
+      "titleBn": "আলহামদুলিল্লাহ",
+      "subtitle": "তাহমিদ — সকল প্রশংসা আল্লাহর",
+      "audio": "audio/dhikr/04_alhamdulillah.mp3"
+    },
+    {
+      "index": 5,
+      "id": "preset_05_allahu_akbar",
+      "type": "single_loop",
+      "itemId": "dhikr_05_allahu_akbar",
+      "titleBn": "আল্লাহু আকবার",
+      "subtitle": "তাকবির — আল্লাহ সর্বশ্রেষ্ঠ",
+      "audio": "audio/dhikr/05_allahu_akbar.mp3"
+    },
+    {
+      "index": 6,
+      "id": "preset_06_astaghfirullah",
+      "type": "single_loop",
+      "itemId": "dhikr_06_astaghfirullah",
+      "titleBn": "আস্তাগফিরুল্লাহ",
+      "subtitle": "ইস্তিগফার — আল্লাহর ক্ষমা প্রার্থনা",
+      "audio": "audio/dhikr/06_astaghfirullah.mp3"
+    },
+    {
+      "index": 7,
+      "id": "preset_07_subhanallahi_wa_bihamdihi",
+      "type": "single_loop",
+      "itemId": "dhikr_07_subhanallahi_wa_bihamdihi",
+      "titleBn": "সুবহানাল্লাহি ওয়া বিহামদিহি",
+      "subtitle": "সুবহানাল্লাহি ওয়া বিহামদিহি, সুবহানাল্লাহিল আজিম",
+      "audio": "audio/dhikr/07_subhanallahi_wa_bihamdihi.mp3"
+    },
+    {
+      "index": 8,
+      "id": "preset_08_la_hawla_wa_la_quwwata",
+      "type": "single_loop",
+      "itemId": "dhikr_08_la_hawla_wa_la_quwwata",
+      "titleBn": "লা হাওলা ওয়া লা কুওয়্যাতা ইল্লা বিল্লাহ",
+      "subtitle": "হাওকালা — সকল শক্তি আল্লাহরই",
+      "audio": "audio/dhikr/08_la_hawla_wa_la_quwwata.mp3"
+    },
+    {
+      "index": 9,
+      "id": "preset_09_la_ilaha_illallah_wahdahu",
+      "type": "single_loop",
+      "itemId": "dhikr_09_la_ilaha_illallah_wahdahu",
+      "titleBn": "লা ইলাহা ইল্লাল্লাহু ওয়াহদাহু লা শারিকা লাহু",
+      "subtitle": "তাওহিদ — চতুর্থ কালিমা",
+      "audio": "audio/dhikr/09_la_ilaha_illallah_wahdahu.mp3"
+    },
+    {
+      "index": 10,
+      "id": "preset_10_allahumma_ajirni_minan_nar",
+      "type": "single_loop",
+      "itemId": "dhikr_10_allahumma_ajirni_minan_nar",
+      "titleBn": "আল্লাহুম্মা আজিরনি মিনান নার",
+      "subtitle": "দোয়া — জাহান্নাম থেকে মুক্তির প্রার্থনা",
+      "audio": "audio/dhikr/10_allahumma_ajirni_minan_nar.mp3"
+    },
+    {
+      "index": 11,
+      "id": "preset_11_dua_yunus",
+      "type": "single_loop",
+      "itemId": "dhikr_11_dua_yunus",
+      "titleBn": "দোয়া ইউনুস",
+      "subtitle": "লা ইলাহা ইল্লা আন্তা সুবহানাকা ইন্নি কুন্তু মিনাজ-জালিমিন",
+      "audio": "audio/dhikr/11_dua_yunus.mp3"
+    },
+    {
+      "index": 12,
+      "id": "preset_12_hasbunallah",
+      "type": "single_loop",
+      "itemId": "dhikr_12_hasbunallah",
+      "titleBn": "হাসবুনাল্লাহু ওয়া নি'মাল ওয়াকিল",
+      "subtitle": "আল্লাহই আমাদের জন্য যথেষ্ট",
+      "audio": "audio/dhikr/12_hasbunallah.mp3"
+    },
+    {
+      "index": 13,
+      "id": "preset_13_rabbighfir_warham",
+      "type": "single_loop",
+      "itemId": "dhikr_13_rabbighfir_warham",
+      "titleBn": "রাব্বিগফির ওয়ারহাম",
+      "subtitle": "দোয়া — ক্ষমা ও রহমতের প্রার্থনা",
+      "audio": "audio/dhikr/13_rabbighfir_warham.mp3"
+    },
+    {
+      "index": 14,
+      "id": "preset_14_astaghfirullah_alladhi",
+      "type": "single_loop",
+      "itemId": "dhikr_14_astaghfirullah_alladhi",
+      "titleBn": "আস্তাগফিরুল্লাহাল্লাজি লা ইলাহা ইল্লা হুয়াল হাইয়্যুল কাইয়্যুম",
+      "subtitle": "সায়্যিদুল ইস্তিগফার (সংক্ষিপ্ত)",
+      "audio": "audio/dhikr/14_astaghfirullah_alladhi.mp3"
+    },
+    {
+      "index": 15,
+      "id": "preset_15_big_tasbih_mix",
+      "type": "tasbih_mix",
+      "titleBn": "বড় তাসবিহ মিক্স (৩৩-৩৩-৩৪)",
+      "subtitle": "তাসবিহ ফাতিমি — কাস্টম সংখ্যা ও রিসেটযোগ্য",
+      "steps": [
+        {
+          "key": "subhanallah",
+          "labelBn": "সুবহানাল্লাহ",
+          "audio": "audio/dhikr/03_subhanallah.mp3",
+          "defaultCount": 33,
+          "minCount": 1,
+          "maxCount": 999
+        },
+        {
+          "key": "alhamdulillah",
+          "labelBn": "আলহামদুলিল্লাহ",
+          "audio": "audio/dhikr/04_alhamdulillah.mp3",
+          "defaultCount": 33,
+          "minCount": 1,
+          "maxCount": 999
+        },
+        {
+          "key": "allahu_akbar",
+          "labelBn": "আল্লাহু আকবার",
+          "audio": "audio/dhikr/05_allahu_akbar.mp3",
+          "defaultCount": 34,
+          "minCount": 1,
+          "maxCount": 999
+        }
+      ]
+    },
+    {
+      "index": 16,
+      "id": "preset_16_small_tasbih_mix",
+      "type": "tasbih_mix",
+      "titleBn": "ছোট তাসবিহ মিক্স (১০-১০-১০)",
+      "subtitle": "সংক্ষিপ্ত তাসবিহ — কাস্টম সংখ্যা ও রিসেটযোগ্য",
+      "steps": [
+        {
+          "key": "subhanallah",
+          "labelBn": "সুবহানাল্লাহ",
+          "audio": "audio/dhikr/03_subhanallah.mp3",
+          "defaultCount": 10,
+          "minCount": 1,
+          "maxCount": 999
+        },
+        {
+          "key": "alhamdulillah",
+          "labelBn": "আলহামদুলিল্লাহ",
+          "audio": "audio/dhikr/04_alhamdulillah.mp3",
+          "defaultCount": 10,
+          "minCount": 1,
+          "maxCount": 999
+        },
+        {
+          "key": "allahu_akbar",
+          "labelBn": "আল্লাহু আকবার",
+          "audio": "audio/dhikr/05_allahu_akbar.mp3",
+          "defaultCount": 10,
+          "minCount": 1,
+          "maxCount": 999
+        }
+      ]
+    },
+    {
+      "index": 17,
+      "id": "preset_17_asmaul_husna",
+      "type": "names_sequence",
+      "titleBn": "আসমাউল হুসনা (৯৯ নাম)",
+      "subtitle": "আল্লাহর পবিত্র নামসমূহ সিরিয়ালে লুপ প্লেব্যাক",
+      "categoryId": "names_of_allah"
+    }
+  ]
+}
