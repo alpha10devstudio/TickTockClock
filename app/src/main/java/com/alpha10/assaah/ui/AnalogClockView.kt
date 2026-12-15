@@ -53,7 +53,7 @@ class AnalogClockView @JvmOverloads constructor(
     }
 
     override fun onSizeChanged(w: Int, h: Int, oldw: Int, oldh: Int) {
-        super.onSizeChanged(w, h, oldw: Int, oldh: Int)
+        super.onSizeChanged(w, h, oldw, oldh)
         drawSize = min(w, h)
         drawLeft = (w - drawSize) / 2
         drawTop = (h - drawSize) / 2
