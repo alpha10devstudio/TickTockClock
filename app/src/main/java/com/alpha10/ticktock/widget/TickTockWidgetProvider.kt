@@ -159,17 +159,17 @@ class TickTockWidgetProvider : AppWidgetProvider() {
                     )
                     views.setIcon(
                         R.id.widget_analog_clock,
-                        "setHandHour",
+                        "setHourHand",
                         Icon.createWithResource(context, R.drawable.clock_hour)
                     )
                     views.setIcon(
                         R.id.widget_analog_clock,
-                        "setHandMinute",
+                        "setMinuteHand",
                         Icon.createWithResource(context, R.drawable.clock_minute)
                     )
                     views.setIcon(
                         R.id.widget_analog_clock,
-                        "setHandSecond",
+                        "setSecondHand",
                         Icon.createWithResource(context, R.drawable.clock_second)
                     )
                 } else {
@@ -206,9 +206,9 @@ class TickTockWidgetProvider : AppWidgetProvider() {
                         )
                     )
                     views.setIcon(R.id.widget_analog_clock, "setDial", dialIcon)
-                    views.setIcon(R.id.widget_analog_clock, "setHandHour", hourIcon)
-                    views.setIcon(R.id.widget_analog_clock, "setHandMinute", minuteIcon)
-                    views.setIcon(R.id.widget_analog_clock, "setHandSecond", secondIcon)
+                    views.setIcon(R.id.widget_analog_clock, "setHourHand", hourIcon)
+                    views.setIcon(R.id.widget_analog_clock, "setMinuteHand", minuteIcon)
+                    views.setIcon(R.id.widget_analog_clock, "setSecondHand", secondIcon)
                 }
             } else {
                 if (customization.isPureDefaultXmlMode) {
