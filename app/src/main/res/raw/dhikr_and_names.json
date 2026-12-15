@@ -1,0 +1,964 @@
+{
+  "meta": {
+    "version": 1,
+    "language": "ar",
+    "audio_format": "mp3",
+    "note": "audio files are named by 'id'; see audio_dir"
+  },
+  "categories": [
+    {
+      "id": "dhikr_tawhid",
+      "group": "dhikr",
+      "title_en": "Tawhid",
+      "items": [
+        {
+          "id": "dhikr_01_la_ilaha_illallah",
+          "order": 1,
+          "arabic": "لَا إِلٰهَ إِلَّا اللّٰهُ",
+          "meaning_en": "There is no god but Allah",
+          "audio": "audio/dhikr/01_la_ilaha_illallah.mp3"
+        },
+        {
+          "id": "dhikr_02_kalima_tayyiba",
+          "order": 2,
+          "arabic": "لَا إِلٰهَ إِلَّا اللّٰهُ مُحَمَّدٌ رَسُولُ اللّٰهِ صَلَّى اللّٰهُ عَلَيْهِ وَسَلَّمَ",
+          "meaning_en": "There is no god but Allah, Muhammad is the Messenger of Allah, peace be upon him",
+          "audio": "audio/dhikr/02_kalima_tayyiba.mp3"
+        },
+        {
+          "id": "dhikr_09_la_ilaha_illallah_wahdahu",
+          "order": 9,
+          "arabic": "لَا إِلٰهَ إِلَّا اللّٰهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ",
+          "meaning_en": "There is no god but Allah alone, no partner; His is the dominion and praise, and He is capable of all things",
+          "audio": "audio/dhikr/09_la_ilaha_illallah_wahdahu.mp3"
+        }
+      ]
+    },
+    {
+      "id": "dhikr_tasbih",
+      "group": "dhikr",
+      "title_en": "Tasbih",
+      "items": [
+        {
+          "id": "dhikr_03_subhanallah",
+          "order": 3,
+          "arabic": "سُبْحَانَ اللّٰهِ",
+          "meaning_en": "Glory be to Allah",
+          "audio": "audio/dhikr/03_subhanallah.mp3"
+        },
+        {
+          "id": "dhikr_07_subhanallahi_wa_bihamdihi",
+          "order": 7,
+          "arabic": "سُبْحَانَ اللّٰهِ وَبِحَمْدِهِ، سُبْحَانَ اللّٰهِ الْعَظِيمِ",
+          "meaning_en": "Glory and praise be to Allah, Glory be to Allah the Magnificent",
+          "audio": "audio/dhikr/07_subhanallahi_wa_bihamdihi.mp3"
+        }
+      ]
+    },
+    {
+      "id": "dhikr_tahmid",
+      "group": "dhikr",
+      "title_en": "Tahmid",
+      "items": [
+        {
+          "id": "dhikr_04_alhamdulillah",
+          "order": 4,
+          "arabic": "الْحَمْدُ لِلّٰهِ",
+          "meaning_en": "All praise is for Allah",
+          "audio": "audio/dhikr/04_alhamdulillah.mp3"
+        }
+      ]
+    },
+    {
+      "id": "dhikr_takbir",
+      "group": "dhikr",
+      "title_en": "Takbir",
+      "items": [
+        {
+          "id": "dhikr_05_allahu_akbar",
+          "order": 5,
+          "arabic": "اللّٰهُ أَكْبَرُ",
+          "meaning_en": "Allah is the Greatest",
+          "audio": "audio/dhikr/05_allahu_akbar.mp3"
+        }
+      ]
+    },
+    {
+      "id": "dhikr_istighfar",
+      "group": "dhikr",
+      "title_en": "Istighfar",
+      "items": [
+        {
+          "id": "dhikr_06_astaghfirullah",
+          "order": 6,
+          "arabic": "أَسْتَغْفِرُ اللّٰهَ",
+          "meaning_en": "I seek forgiveness from Allah",
+          "audio": "audio/dhikr/06_astaghfirullah.mp3"
+        },
+        {
+          "id": "dhikr_14_astaghfirullah_alladhi",
+          "order": 14,
+          "arabic": "أَسْتَغْفِرُ اللّٰهَ الَّذِي لَا إِلٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ وَأَتُوبُ إِلَيْهِ",
+          "meaning_en": "I seek forgiveness from Allah, there is no god but Him, the Ever-Living, the Sustainer, and I repent to Him",
+          "audio": "audio/dhikr/14_astaghfirullah_alladhi.mp3"
+        }
+      ]
+    },
+    {
+      "id": "dhikr_hawqala",
+      "group": "dhikr",
+      "title_en": "Hawqala",
+      "items": [
+        {
+          "id": "dhikr_08_la_hawla_wa_la_quwwata",
+          "order": 8,
+          "arabic": "لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللّٰهِ",
+          "meaning_en": "There is no power and no strength except with Allah",
+          "audio": "audio/dhikr/08_la_hawla_wa_la_quwwata.mp3"
+        }
+      ]
+    },
+    {
+      "id": "dhikr_dua",
+      "group": "dhikr",
+      "title_en": "Dua",
+      "items": [
+        {
+          "id": "dhikr_10_allahumma_ajirni_minan_nar",
+          "order": 10,
+          "arabic": "اللَّهُمَّ أَجِرْنِي مِنَ النَّارِ",
+          "meaning_en": "O Allah, protect me from the Fire",
+          "audio": "audio/dhikr/10_allahumma_ajirni_minan_nar.mp3"
+        },
+        {
+          "id": "dhikr_11_dua_yunus",
+          "order": 11,
+          "arabic": "لَا إِلٰهَ إِلَّا أَنْتَ سُبْحَانَكَ إِنِّي كُنْتُ مِنَ الظَّالِمِينَ",
+          "meaning_en": "There is no god but You, glory to You, I was among the wrongdoers",
+          "audio": "audio/dhikr/11_dua_yunus.mp3"
+        },
+        {
+          "id": "dhikr_12_hasbunallah",
+          "order": 12,
+          "arabic": "حَسْبُنَا اللّٰهُ وَنِعْمَ الْوَكِيلُ، نِعْمَ الْمَوْلَى وَنِعْمَ النَّصِيرُ",
+          "meaning_en": "Allah is sufficient for us and the best Disposer of affairs; the best Protector and the best Helper",
+          "audio": "audio/dhikr/12_hasbunallah.mp3"
+        },
+        {
+          "id": "dhikr_13_rabbighfir_warham",
+          "order": 13,
+          "arabic": "رَبِّ اغْفِرْ وَارْحَمْ وَأَنْتَ خَيْرُ الرَّاحِمِينَ",
+          "meaning_en": "My Lord, forgive and have mercy, You are the best of the merciful",
+          "audio": "audio/dhikr/13_rabbighfir_warham.mp3"
+        }
+      ]
+    },
+    {
+      "id": "names_of_allah",
+      "group": "names",
+      "title_en": "Names of Allah",
+      "items": [
+        {
+          "id": "name_001_allah",
+          "number": 1,
+          "arabic": "اللّٰهُ",
+          "transliteration": "Allah",
+          "meaning_en": "Allah",
+          "audio": "audio/names/001_allah.mp3"
+        },
+        {
+          "id": "name_002_ar_rahman",
+          "number": 2,
+          "arabic": "الرَّحْمَنُ",
+          "transliteration": "Ar-Rahman",
+          "meaning_en": "The Most Gracious",
+          "audio": "audio/names/002_ar_rahman.mp3"
+        },
+        {
+          "id": "name_003_ar_rahim",
+          "number": 3,
+          "arabic": "الرَّحِيمُ",
+          "transliteration": "Ar-Rahim",
+          "meaning_en": "The Most Merciful",
+          "audio": "audio/names/003_ar_rahim.mp3"
+        },
+        {
+          "id": "name_004_al_malik",
+          "number": 4,
+          "arabic": "الْمَلِكُ",
+          "transliteration": "Al-Malik",
+          "meaning_en": "The King",
+          "audio": "audio/names/004_al_malik.mp3"
+        },
+        {
+          "id": "name_005_al_quddus",
+          "number": 5,
+          "arabic": "الْقُدُّوسُ",
+          "transliteration": "Al-Quddus",
+          "meaning_en": "The Most Holy",
+          "audio": "audio/names/005_al_quddus.mp3"
+        },
+        {
+          "id": "name_006_as_salam",
+          "number": 6,
+          "arabic": "السَّلَامُ",
+          "transliteration": "As-Salam",
+          "meaning_en": "The Source of Peace",
+          "audio": "audio/names/006_as_salam.mp3"
+        },
+        {
+          "id": "name_007_al_mumin",
+          "number": 7,
+          "arabic": "الْمُؤْمِنُ",
+          "transliteration": "Al-Mumin",
+          "meaning_en": "The Granter of Security",
+          "audio": "audio/names/007_al_mumin.mp3"
+        },
+        {
+          "id": "name_008_al_muhaymin",
+          "number": 8,
+          "arabic": "الْمُهَيْمِنُ",
+          "transliteration": "Al-Muhaymin",
+          "meaning_en": "The Guardian",
+          "audio": "audio/names/008_al_muhaymin.mp3"
+        },
+        {
+          "id": "name_009_al_aziz",
+          "number": 9,
+          "arabic": "الْعَزِيزُ",
+          "transliteration": "Al-Aziz",
+          "meaning_en": "The Almighty",
+          "audio": "audio/names/009_al_aziz.mp3"
+        },
+        {
+          "id": "name_010_al_jabbar",
+          "number": 10,
+          "arabic": "الْجَبَّارُ",
+          "transliteration": "Al-Jabbar",
+          "meaning_en": "The Compeller",
+          "audio": "audio/names/010_al_jabbar.mp3"
+        },
+        {
+          "id": "name_011_al_mutakabbir",
+          "number": 11,
+          "arabic": "الْمُتَكَبِّرُ",
+          "transliteration": "Al-Mutakabbir",
+          "meaning_en": "The Supreme",
+          "audio": "audio/names/011_al_mutakabbir.mp3"
+        },
+        {
+          "id": "name_012_al_khaliq",
+          "number": 12,
+          "arabic": "الْخَالِقُ",
+          "transliteration": "Al-Khaliq",
+          "meaning_en": "The Creator",
+          "audio": "audio/names/012_al_khaliq.mp3"
+        },
+        {
+          "id": "name_013_al_bari",
+          "number": 13,
+          "arabic": "الْبَارِئُ",
+          "transliteration": "Al-Bari",
+          "meaning_en": "The Originator",
+          "audio": "audio/names/013_al_bari.mp3"
+        },
+        {
+          "id": "name_014_al_musawwir",
+          "number": 14,
+          "arabic": "الْمُصَوِّرُ",
+          "transliteration": "Al-Musawwir",
+          "meaning_en": "The Fashioner",
+          "audio": "audio/names/014_al_musawwir.mp3"
+        },
+        {
+          "id": "name_015_al_ghaffar",
+          "number": 15,
+          "arabic": "الْغَفَّارُ",
+          "transliteration": "Al-Ghaffar",
+          "meaning_en": "The Ever-Forgiving",
+          "audio": "audio/names/015_al_ghaffar.mp3"
+        },
+        {
+          "id": "name_016_al_qahhar",
+          "number": 16,
+          "arabic": "الْقَهَّارُ",
+          "transliteration": "Al-Qahhar",
+          "meaning_en": "The Subduer",
+          "audio": "audio/names/016_al_qahhar.mp3"
+        },
+        {
+          "id": "name_017_al_wahhab",
+          "number": 17,
+          "arabic": "الْوَهَّابُ",
+          "transliteration": "Al-Wahhab",
+          "meaning_en": "The Bestower",
+          "audio": "audio/names/017_al_wahhab.mp3"
+        },
+        {
+          "id": "name_018_ar_razzaq",
+          "number": 18,
+          "arabic": "الرَّزَّاقُ",
+          "transliteration": "Ar-Razzaq",
+          "meaning_en": "The Provider",
+          "audio": "audio/names/018_ar_razzaq.mp3"
+        },
+        {
+          "id": "name_019_al_fattah",
+          "number": 19,
+          "arabic": "الْفَتَّاحُ",
+          "transliteration": "Al-Fattah",
+          "meaning_en": "The Opener",
+          "audio": "audio/names/019_al_fattah.mp3"
+        },
+        {
+          "id": "name_020_al_alim",
+          "number": 20,
+          "arabic": "الْعَلِيمُ",
+          "transliteration": "Al-Alim",
+          "meaning_en": "The All-Knowing",
+          "audio": "audio/names/020_al_alim.mp3"
+        },
+        {
+          "id": "name_021_al_qabid",
+          "number": 21,
+          "arabic": "الْقَابِضُ",
+          "transliteration": "Al-Qabid",
+          "meaning_en": "The Withholder",
+          "audio": "audio/names/021_al_qabid.mp3"
+        },
+        {
+          "id": "name_022_al_basit",
+          "number": 22,
+          "arabic": "الْبَاسِطُ",
+          "transliteration": "Al-Basit",
+          "meaning_en": "The Expander",
+          "audio": "audio/names/022_al_basit.mp3"
+        },
+        {
+          "id": "name_023_al_khafid",
+          "number": 23,
+          "arabic": "الْخَافِضُ",
+          "transliteration": "Al-Khafid",
+          "meaning_en": "The Abaser",
+          "audio": "audio/names/023_al_khafid.mp3"
+        },
+        {
+          "id": "name_024_ar_rafi",
+          "number": 24,
+          "arabic": "الرَّافِعُ",
+          "transliteration": "Ar-Rafi",
+          "meaning_en": "The Exalter",
+          "audio": "audio/names/024_ar_rafi.mp3"
+        },
+        {
+          "id": "name_025_al_muizz",
+          "number": 25,
+          "arabic": "الْمُعِزُّ",
+          "transliteration": "Al-Muizz",
+          "meaning_en": "The Giver of Honor",
+          "audio": "audio/names/025_al_muizz.mp3"
+        },
+        {
+          "id": "name_026_al_mudhill",
+          "number": 26,
+          "arabic": "الْمُذِلُّ",
+          "transliteration": "Al-Mudhill",
+          "meaning_en": "The Giver of Dishonor",
+          "audio": "audio/names/026_al_mudhill.mp3"
+        },
+        {
+          "id": "name_027_as_sami",
+          "number": 27,
+          "arabic": "السَّمِيعُ",
+          "transliteration": "As-Sami",
+          "meaning_en": "The All-Hearing",
+          "audio": "audio/names/027_as_sami.mp3"
+        },
+        {
+          "id": "name_028_al_basir",
+          "number": 28,
+          "arabic": "الْبَصِيرُ",
+          "transliteration": "Al-Basir",
+          "meaning_en": "The All-Seeing",
+          "audio": "audio/names/028_al_basir.mp3"
+        },
+        {
+          "id": "name_029_al_hakam",
+          "number": 29,
+          "arabic": "الْحَكَمُ",
+          "transliteration": "Al-Hakam",
+          "meaning_en": "The Judge",
+          "audio": "audio/names/029_al_hakam.mp3"
+        },
+        {
+          "id": "name_030_al_adl",
+          "number": 30,
+          "arabic": "الْعَدْلُ",
+          "transliteration": "Al-Adl",
+          "meaning_en": "The Utterly Just",
+          "audio": "audio/names/030_al_adl.mp3"
+        },
+        {
+          "id": "name_031_al_latif",
+          "number": 31,
+          "arabic": "اللَّطِيفُ",
+          "transliteration": "Al-Latif",
+          "meaning_en": "The Subtle",
+          "audio": "audio/names/031_al_latif.mp3"
+        },
+        {
+          "id": "name_032_al_khabir",
+          "number": 32,
+          "arabic": "الْخَبِيرُ",
+          "transliteration": "Al-Khabir",
+          "meaning_en": "The All-Aware",
+          "audio": "audio/names/032_al_khabir.mp3"
+        },
+        {
+          "id": "name_033_al_halim",
+          "number": 33,
+          "arabic": "الْحَلِيمُ",
+          "transliteration": "Al-Halim",
+          "meaning_en": "The Forbearing",
+          "audio": "audio/names/033_al_halim.mp3"
+        },
+        {
+          "id": "name_034_al_azim",
+          "number": 34,
+          "arabic": "الْعَظِيمُ",
+          "transliteration": "Al-Azim",
+          "meaning_en": "The Magnificent",
+          "audio": "audio/names/034_al_azim.mp3"
+        },
+        {
+          "id": "name_035_al_ghafur",
+          "number": 35,
+          "arabic": "الْغَفُورُ",
+          "transliteration": "Al-Ghafur",
+          "meaning_en": "The Forgiving",
+          "audio": "audio/names/035_al_ghafur.mp3"
+        },
+        {
+          "id": "name_036_ash_shakur",
+          "number": 36,
+          "arabic": "الشَّكُورُ",
+          "transliteration": "Ash-Shakur",
+          "meaning_en": "The Appreciative",
+          "audio": "audio/names/036_ash_shakur.mp3"
+        },
+        {
+          "id": "name_037_al_ali",
+          "number": 37,
+          "arabic": "الْعَلِيُّ",
+          "transliteration": "Al-Ali",
+          "meaning_en": "The Most High",
+          "audio": "audio/names/037_al_ali.mp3"
+        },
+        {
+          "id": "name_038_al_kabir",
+          "number": 38,
+          "arabic": "الْكَبِيرُ",
+          "transliteration": "Al-Kabir",
+          "meaning_en": "The Most Great",
+          "audio": "audio/names/038_al_kabir.mp3"
+        },
+        {
+          "id": "name_039_al_hafiz",
+          "number": 39,
+          "arabic": "الْحَفِيظُ",
+          "transliteration": "Al-Hafiz",
+          "meaning_en": "The Preserver",
+          "audio": "audio/names/039_al_hafiz.mp3"
+        },
+        {
+          "id": "name_040_al_muqit",
+          "number": 40,
+          "arabic": "الْمُقِيتُ",
+          "transliteration": "Al-Muqit",
+          "meaning_en": "The Sustainer",
+          "audio": "audio/names/040_al_muqit.mp3"
+        },
+        {
+          "id": "name_041_al_hasib",
+          "number": 41,
+          "arabic": "الْحَسِيبُ",
+          "transliteration": "Al-Hasib",
+          "meaning_en": "The Reckoner",
+          "audio": "audio/names/041_al_hasib.mp3"
+        },
+        {
+          "id": "name_042_al_jalil",
+          "number": 42,
+          "arabic": "الْجَلِيلُ",
+          "transliteration": "Al-Jalil",
+          "meaning_en": "The Majestic",
+          "audio": "audio/names/042_al_jalil.mp3"
+        },
+        {
+          "id": "name_043_al_karim",
+          "number": 43,
+          "arabic": "الْكَرِيمُ",
+          "transliteration": "Al-Karim",
+          "meaning_en": "The Generous",
+          "audio": "audio/names/043_al_karim.mp3"
+        },
+        {
+          "id": "name_044_ar_raqib",
+          "number": 44,
+          "arabic": "الرَّقِيبُ",
+          "transliteration": "Ar-Raqib",
+          "meaning_en": "The Watchful",
+          "audio": "audio/names/044_ar_raqib.mp3"
+        },
+        {
+          "id": "name_045_al_mujib",
+          "number": 45,
+          "arabic": "الْمُجِيبُ",
+          "transliteration": "Al-Mujib",
+          "meaning_en": "The Responsive",
+          "audio": "audio/names/045_al_mujib.mp3"
+        },
+        {
+          "id": "name_046_al_wasi",
+          "number": 46,
+          "arabic": "الْوَاسِعُ",
+          "transliteration": "Al-Wasi",
+          "meaning_en": "The All-Encompassing",
+          "audio": "audio/names/046_al_wasi.mp3"
+        },
+        {
+          "id": "name_047_al_hakim",
+          "number": 47,
+          "arabic": "الْحَكِيمُ",
+          "transliteration": "Al-Hakim",
+          "meaning_en": "The All-Wise",
+          "audio": "audio/names/047_al_hakim.mp3"
+        },
+        {
+          "id": "name_048_al_wadud",
+          "number": 48,
+          "arabic": "الْوَدُودُ",
+          "transliteration": "Al-Wadud",
+          "meaning_en": "The Loving",
+          "audio": "audio/names/048_al_wadud.mp3"
+        },
+        {
+          "id": "name_049_al_majid",
+          "number": 49,
+          "arabic": "الْمَجِيدُ",
+          "transliteration": "Al-Majid",
+          "meaning_en": "The Glorious",
+          "audio": "audio/names/049_al_majid.mp3"
+        },
+        {
+          "id": "name_050_al_baith",
+          "number": 50,
+          "arabic": "الْبَاعِثُ",
+          "transliteration": "Al-Baith",
+          "meaning_en": "The Resurrector",
+          "audio": "audio/names/050_al_baith.mp3"
+        },
+        {
+          "id": "name_051_ash_shahid",
+          "number": 51,
+          "arabic": "الشَّهِيدُ",
+          "transliteration": "Ash-Shahid",
+          "meaning_en": "The Witness",
+          "audio": "audio/names/051_ash_shahid.mp3"
+        },
+        {
+          "id": "name_052_al_haqq",
+          "number": 52,
+          "arabic": "الْحَقُّ",
+          "transliteration": "Al-Haqq",
+          "meaning_en": "The Truth",
+          "audio": "audio/names/052_al_haqq.mp3"
+        },
+        {
+          "id": "name_053_al_wakil",
+          "number": 53,
+          "arabic": "الْوَكِيلُ",
+          "transliteration": "Al-Wakil",
+          "meaning_en": "The Trustee",
+          "audio": "audio/names/053_al_wakil.mp3"
+        },
+        {
+          "id": "name_054_al_qawi",
+          "number": 54,
+          "arabic": "الْقَوِيُّ",
+          "transliteration": "Al-Qawi",
+          "meaning_en": "The Strong",
+          "audio": "audio/names/054_al_qawi.mp3"
+        },
+        {
+          "id": "name_055_al_matin",
+          "number": 55,
+          "arabic": "الْمَتِينُ",
+          "transliteration": "Al-Matin",
+          "meaning_en": "The Firm",
+          "audio": "audio/names/055_al_matin.mp3"
+        },
+        {
+          "id": "name_056_al_wali",
+          "number": 56,
+          "arabic": "الْوَلِيُّ",
+          "transliteration": "Al-Wali",
+          "meaning_en": "The Protecting Friend",
+          "audio": "audio/names/056_al_wali.mp3"
+        },
+        {
+          "id": "name_057_al_hamid",
+          "number": 57,
+          "arabic": "الْحَمِيدُ",
+          "transliteration": "Al-Hamid",
+          "meaning_en": "The Praiseworthy",
+          "audio": "audio/names/057_al_hamid.mp3"
+        },
+        {
+          "id": "name_058_al_muhsi",
+          "number": 58,
+          "arabic": "الْمُحْصِي",
+          "transliteration": "Al-Muhsi",
+          "meaning_en": "The Counter",
+          "audio": "audio/names/058_al_muhsi.mp3"
+        },
+        {
+          "id": "name_059_al_mubdi",
+          "number": 59,
+          "arabic": "الْمُبْدِئُ",
+          "transliteration": "Al-Mubdi",
+          "meaning_en": "The Originator",
+          "audio": "audio/names/059_al_mubdi.mp3"
+        },
+        {
+          "id": "name_060_al_muid",
+          "number": 60,
+          "arabic": "الْمُعِيدُ",
+          "transliteration": "Al-Muid",
+          "meaning_en": "The Restorer",
+          "audio": "audio/names/060_al_muid.mp3"
+        },
+        {
+          "id": "name_061_al_muhyi",
+          "number": 61,
+          "arabic": "الْمُحْيِي",
+          "transliteration": "Al-Muhyi",
+          "meaning_en": "The Giver of Life",
+          "audio": "audio/names/061_al_muhyi.mp3"
+        },
+        {
+          "id": "name_062_al_mumit",
+          "number": 62,
+          "arabic": "الْمُمِيتُ",
+          "transliteration": "Al-Mumit",
+          "meaning_en": "The Giver of Death",
+          "audio": "audio/names/062_al_mumit.mp3"
+        },
+        {
+          "id": "name_063_al_hayy",
+          "number": 63,
+          "arabic": "الْحَيُّ",
+          "transliteration": "Al-Hayy",
+          "meaning_en": "The Ever-Living",
+          "audio": "audio/names/063_al_hayy.mp3"
+        },
+        {
+          "id": "name_064_al_qayyum",
+          "number": 64,
+          "arabic": "الْقَيُّومُ",
+          "transliteration": "Al-Qayyum",
+          "meaning_en": "The Self-Sustaining",
+          "audio": "audio/names/064_al_qayyum.mp3"
+        },
+        {
+          "id": "name_065_al_wajid",
+          "number": 65,
+          "arabic": "الْوَاجِدُ",
+          "transliteration": "Al-Wajid",
+          "meaning_en": "The Finder",
+          "audio": "audio/names/065_al_wajid.mp3"
+        },
+        {
+          "id": "name_066_al_majid_2",
+          "number": 66,
+          "arabic": "الْمَاجِدُ",
+          "transliteration": "Al-Majid-2",
+          "meaning_en": "The Noble",
+          "audio": "audio/names/066_al_majid_2.mp3"
+        },
+        {
+          "id": "name_067_al_wahid",
+          "number": 67,
+          "arabic": "الْوَاحِدُ",
+          "transliteration": "Al-Wahid",
+          "meaning_en": "The One",
+          "audio": "audio/names/067_al_wahid.mp3"
+        },
+        {
+          "id": "name_068_al_ahad",
+          "number": 68,
+          "arabic": "الْأَحَدُ",
+          "transliteration": "Al-Ahad",
+          "meaning_en": "The Unique",
+          "audio": "audio/names/068_al_ahad.mp3"
+        },
+        {
+          "id": "name_069_as_samad",
+          "number": 69,
+          "arabic": "الصَّمَدُ",
+          "transliteration": "As-Samad",
+          "meaning_en": "The Eternal",
+          "audio": "audio/names/069_as_samad.mp3"
+        },
+        {
+          "id": "name_070_al_qadir",
+          "number": 70,
+          "arabic": "الْقَادِرُ",
+          "transliteration": "Al-Qadir",
+          "meaning_en": "The Able",
+          "audio": "audio/names/070_al_qadir.mp3"
+        },
+        {
+          "id": "name_071_al_muqtadir",
+          "number": 71,
+          "arabic": "الْمُقْتَدِرُ",
+          "transliteration": "Al-Muqtadir",
+          "meaning_en": "The Powerful",
+          "audio": "audio/names/071_al_muqtadir.mp3"
+        },
+        {
+          "id": "name_072_al_muqaddim",
+          "number": 72,
+          "arabic": "الْمُقَدِّمُ",
+          "transliteration": "Al-Muqaddim",
+          "meaning_en": "The Expediter",
+          "audio": "audio/names/072_al_muqaddim.mp3"
+        },
+        {
+          "id": "name_073_al_muakhkhir",
+          "number": 73,
+          "arabic": "الْمُؤَخِّرُ",
+          "transliteration": "Al-Muakhkhir",
+          "meaning_en": "The Delayer",
+          "audio": "audio/names/073_al_muakhkhir.mp3"
+        },
+        {
+          "id": "name_074_al_awwal",
+          "number": 74,
+          "arabic": "الْأَوَّلُ",
+          "transliteration": "Al-Awwal",
+          "meaning_en": "The First",
+          "audio": "audio/names/074_al_awwal.mp3"
+        },
+        {
+          "id": "name_075_al_akhir",
+          "number": 75,
+          "arabic": "الْآخِرُ",
+          "transliteration": "Al-Akhir",
+          "meaning_en": "The Last",
+          "audio": "audio/names/075_al_akhir.mp3"
+        },
+        {
+          "id": "name_076_az_zahir",
+          "number": 76,
+          "arabic": "الظَّاهِرُ",
+          "transliteration": "Az-Zahir",
+          "meaning_en": "The Manifest",
+          "audio": "audio/names/076_az_zahir.mp3"
+        },
+        {
+          "id": "name_077_al_batin",
+          "number": 77,
+          "arabic": "الْبَاطِنُ",
+          "transliteration": "Al-Batin",
+          "meaning_en": "The Hidden",
+          "audio": "audio/names/077_al_batin.mp3"
+        },
+        {
+          "id": "name_078_al_wali_2",
+          "number": 78,
+          "arabic": "الْوَالِي",
+          "transliteration": "Al-Wali-2",
+          "meaning_en": "The Governor",
+          "audio": "audio/names/078_al_wali_2.mp3"
+        },
+        {
+          "id": "name_079_al_mutaali",
+          "number": 79,
+          "arabic": "الْمُتَعَالِي",
+          "transliteration": "Al-Mutaali",
+          "meaning_en": "The Self-Exalted",
+          "audio": "audio/names/079_al_mutaali.mp3"
+        },
+        {
+          "id": "name_080_al_barr",
+          "number": 80,
+          "arabic": "الْبَرُّ",
+          "transliteration": "Al-Barr",
+          "meaning_en": "The Source of Goodness",
+          "audio": "audio/names/080_al_barr.mp3"
+        },
+        {
+          "id": "name_081_at_tawwab",
+          "number": 81,
+          "arabic": "التَّوَّابُ",
+          "transliteration": "At-Tawwab",
+          "meaning_en": "The Accepter of Repentance",
+          "audio": "audio/names/081_at_tawwab.mp3"
+        },
+        {
+          "id": "name_082_al_muntaqim",
+          "number": 82,
+          "arabic": "الْمُنْتَقِمُ",
+          "transliteration": "Al-Muntaqim",
+          "meaning_en": "The Avenger",
+          "audio": "audio/names/082_al_muntaqim.mp3"
+        },
+        {
+          "id": "name_083_al_afuww",
+          "number": 83,
+          "arabic": "الْعَفُوُّ",
+          "transliteration": "Al-Afuww",
+          "meaning_en": "The Pardoner",
+          "audio": "audio/names/083_al_afuww.mp3"
+        },
+        {
+          "id": "name_084_ar_rauf",
+          "number": 84,
+          "arabic": "الرَّؤُوفُ",
+          "transliteration": "Ar-Rauf",
+          "meaning_en": "The Compassionate",
+          "audio": "audio/names/084_ar_rauf.mp3"
+        },
+        {
+          "id": "name_085_malik_ul_mulk",
+          "number": 85,
+          "arabic": "مَالِكُ الْمُلْكِ",
+          "transliteration": "Malik-ul-Mulk",
+          "meaning_en": "Owner of Sovereignty",
+          "audio": "audio/names/085_malik_ul_mulk.mp3"
+        },
+        {
+          "id": "name_086_dhul_jalali_wal_ikram",
+          "number": 86,
+          "arabic": "ذُو الْجَلَالِ وَالْإِكْرَامِ",
+          "transliteration": "Dhul-Jalali-wal-Ikram",
+          "meaning_en": "Lord of Majesty and Generosity",
+          "audio": "audio/names/086_dhul_jalali_wal_ikram.mp3"
+        },
+        {
+          "id": "name_087_al_muqsit",
+          "number": 87,
+          "arabic": "الْمُقْسِطُ",
+          "transliteration": "Al-Muqsit",
+          "meaning_en": "The Equitable",
+          "audio": "audio/names/087_al_muqsit.mp3"
+        },
+        {
+          "id": "name_088_al_jami",
+          "number": 88,
+          "arabic": "الْجَامِعُ",
+          "transliteration": "Al-Jami",
+          "meaning_en": "The Gatherer",
+          "audio": "audio/names/088_al_jami.mp3"
+        },
+        {
+          "id": "name_089_al_ghani",
+          "number": 89,
+          "arabic": "الْغَنِيُّ",
+          "transliteration": "Al-Ghani",
+          "meaning_en": "The Self-Sufficient",
+          "audio": "audio/names/089_al_ghani.mp3"
+        },
+        {
+          "id": "name_090_al_mughni",
+          "number": 90,
+          "arabic": "الْمُغْنِي",
+          "transliteration": "Al-Mughni",
+          "meaning_en": "The Enricher",
+          "audio": "audio/names/090_al_mughni.mp3"
+        },
+        {
+          "id": "name_091_al_mani",
+          "number": 91,
+          "arabic": "الْمَانِعُ",
+          "transliteration": "Al-Mani",
+          "meaning_en": "The Preventer",
+          "audio": "audio/names/091_al_mani.mp3"
+        },
+        {
+          "id": "name_092_ad_darr",
+          "number": 92,
+          "arabic": "الضَّارُّ",
+          "transliteration": "Ad-Darr",
+          "meaning_en": "The Distresser",
+          "audio": "audio/names/092_ad_darr.mp3"
+        },
+        {
+          "id": "name_093_an_nafi",
+          "number": 93,
+          "arabic": "النَّافِعُ",
+          "transliteration": "An-Nafi",
+          "meaning_en": "The Benefactor",
+          "audio": "audio/names/093_an_nafi.mp3"
+        },
+        {
+          "id": "name_094_an_nur",
+          "number": 94,
+          "arabic": "النُّورُ",
+          "transliteration": "An-Nur",
+          "meaning_en": "The Light",
+          "audio": "audio/names/094_an_nur.mp3"
+        },
+        {
+          "id": "name_095_al_hadi",
+          "number": 95,
+          "arabic": "الْهَادِي",
+          "transliteration": "Al-Hadi",
+          "meaning_en": "The Guide",
+          "audio": "audio/names/095_al_hadi.mp3"
+        },
+        {
+          "id": "name_096_al_badi",
+          "number": 96,
+          "arabic": "الْبَدِيعُ",
+          "transliteration": "Al-Badi",
+          "meaning_en": "The Incomparable Originator",
+          "audio": "audio/names/096_al_badi.mp3"
+        },
+        {
+          "id": "name_097_al_baqi",
+          "number": 97,
+          "arabic": "الْبَاقِي",
+          "transliteration": "Al-Baqi",
+          "meaning_en": "The Everlasting",
+          "audio": "audio/names/097_al_baqi.mp3"
+        },
+        {
+          "id": "name_098_al_warith",
+          "number": 98,
+          "arabic": "الْوَارِثُ",
+          "transliteration": "Al-Warith",
+          "meaning_en": "The Inheritor",
+          "audio": "audio/names/098_al_warith.mp3"
+        },
+        {
+          "id": "name_099_ar_rashid",
+          "number": 99,
+          "arabic": "الرَّشِيدُ",
+          "transliteration": "Ar-Rashid",
+          "meaning_en": "The Guide to the Right Path",
+          "audio": "audio/names/099_ar_rashid.mp3"
+        },
+        {
+          "id": "name_100_as_sabur",
+          "number": 100,
+          "arabic": "الصَّبُورُ",
+          "transliteration": "As-Sabur",
+          "meaning_en": "The Patient",
+          "audio": "audio/names/100_as_sabur.mp3"
+        }
+      ]
+    }
+  ]
+}
