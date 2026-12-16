@@ -16,6 +16,7 @@ import com.alpha10.assaah.MainActivity
 import com.alpha10.assaah.R
 import com.alpha10.assaah.data.AsSaahPrefs
 import com.alpha10.assaah.data.ClockCustomization
+import com.alpha10.assaah.data.DhikrCatalogRepository
 import com.alpha10.assaah.data.DhikrPlaybackScope
 import com.alpha10.assaah.logic.HomeVisibilityTracker
 import com.alpha10.assaah.service.DhikrPlaybackService
@@ -102,6 +103,12 @@ class AsSaahWidgetProvider : AppWidgetProvider() {
                 ).show()
             }
 
+            ACTION_TOGGLE_CARD_SIZE -> {
+                val nextMinimized = !AsSaahPrefs.isWidgetCardMinimized(context)
+                AsSaahPrefs.setWidgetCardMinimized(context, nextMinimized)
+                refreshAllWidgets(context)
+            }
+
             ACTION_REFRESH_WIDGETS,
             Intent.ACTION_TIME_CHANGED,
             Intent.ACTION_TIMEZONE_CHANGED -> {
@@ -115,6 +122,7 @@ class AsSaahWidgetProvider : AppWidgetProvider() {
         const val ACTION_TOGGLE_DHIKR = "com.alpha10.assaah.ACTION_TOGGLE_DHIKR"
         const val ACTION_TOGGLE_TICK_SOUND = "com.alpha10.assaah.ACTION_TOGGLE_TICK_SOUND"
         const val ACTION_CYCLE_THEME = "com.alpha10.assaah.ACTION_CYCLE_THEME"
+        const val ACTION_TOGGLE_CARD_SIZE = "com.alpha10.assaah.ACTION_TOGGLE_CARD_SIZE"
         const val ACTION_TICK_STATE_CHANGED = "com.alpha10.assaah.ACTION_TICK_STATE_CHANGED"
         const val ACTION_THEME_CHANGED = "com.alpha10.assaah.ACTION_THEME_CHANGED"
         const val ACTION_REFRESH_WIDGETS = "com.alpha10.assaah.ACTION_REFRESH_WIDGETS"
@@ -133,6 +141,58 @@ class AsSaahWidgetProvider : AppWidgetProvider() {
             }
         }
 
+        private data class LiveCardDisplay(
+            val headerStatus: String,
+            val arabicText: String,
+            val meaningBn: String,
+            val minimized: Boolean
+        )
+
+        private fun resolveLiveCardDisplay(
+            context: Context,
+            isHomeOnly: Boolean,
+            isDhikrPlaying: Boolean
+        ): LiveCardDisplay {
+            val selectedId = AsSaahPrefs.getSelectedPresetId(context)
+            val preset = DhikrCatalogRepository.getPresetById(context, selectedId)
+            val (defaultArabic, defaultMeaningBn) = DhikrCatalogRepository.getDefaultDisplayForPreset(context, selectedId)
+
+            val matchesActive = DhikrPlaybackService.activePresetId == selectedId &&
+                (DhikrPlaybackService.isActivelyPlaying || DhikrPlaybackService.isPausedState)
+            val arabicText = if (matchesActive) {
+                DhikrPlaybackService.currentStepArabic?.takeIf { it.isNotBlank() } ?: defaultArabic
+            } else {
+                defaultArabic
+            }
+            val meaningBn = if (matchesActive) {
+                DhikrPlaybackService.currentStepMeaningBn?.takeIf { it.isNotBlank() } ?: defaultMeaningBn
+            } else {
+                defaultMeaningBn
+            }
+
+            val headerStatus = when {
+                isDhikrPlaying && DhikrPlaybackService.isActivelyPlaying -> {
+                    val label = DhikrPlaybackService.currentStepTitle ?: preset.titleBn
+                    context.getString(R.string.widget_card_state_playing, label)
+                }
+
+                isHomeOnly && AsSaahPrefs.isDhikrArmed(context) -> {
+                    context.getString(R.string.widget_card_state_waiting, preset.titleBn)
+                }
+
+                else -> {
+                    context.getString(R.string.widget_card_state_paused, preset.titleBn)
+                }
+            }
+
+            return LiveCardDisplay(
+                headerStatus = headerStatus,
+                arabicText = arabicText,
+                meaningBn = meaningBn,
+                minimized = AsSaahPrefs.isWidgetCardMinimized(context)
+            )
+        }
+
         private fun updateWidgets(
             context: Context,
             appWidgetManager: AppWidgetManager,
@@ -143,9 +203,10 @@ class AsSaahWidgetProvider : AppWidgetProvider() {
                 (isHomeOnly && AsSaahPrefs.isDhikrArmed(context))
             val isTickOn = AsSaahPrefs.isTickSoundEnabled(context)
             val customization = AsSaahPrefs.getCustomization(context)
+            val liveCard = resolveLiveCardDisplay(context, isHomeOnly, isDhikrOn)
 
             for (appWidgetId in appWidgetIds) {
-                val views = buildRemoteViews(context, isDhikrOn, isTickOn, customization)
+                val views = buildRemoteViews(context, isDhikrOn, isTickOn, customization, liveCard)
                 appWidgetManager.updateAppWidget(appWidgetId, views)
             }
         }
@@ -154,7 +215,8 @@ class AsSaahWidgetProvider : AppWidgetProvider() {
             context: Context,
             isDhikrPlaying: Boolean,
             isTickEnabled: Boolean,
-            customization: ClockCustomization
+            customization: ClockCustomization,
+            liveCard: LiveCardDisplay
         ): RemoteViews {
             val views = RemoteViews(context.packageName, R.layout.widget_assaah)
 
@@ -233,6 +295,46 @@ class AsSaahWidgetProvider : AppWidgetProvider() {
             )
             views.setOnClickPendingIntent(R.id.btn_widget_list, popupPendingIntent)
 
+            // Live Dhikr Card below clock (Arabic + Bengali meaning + Minimize/Maximize toggle)
+            if (liveCard.minimized) {
+                views.setViewVisibility(R.id.layout_widget_card_expanded, View.GONE)
+                views.setTextViewText(
+                    R.id.tv_widget_card_header,
+                    "${liveCard.arabicText} — ${liveCard.meaningBn}"
+                )
+                views.setImageViewResource(R.id.btn_widget_card_toggle, R.drawable.ic_card_maximize)
+                views.setInt(R.id.btn_widget_card_toggle, "setBackgroundResource", R.drawable.bg_speaker_button_off)
+            } else {
+                views.setViewVisibility(R.id.layout_widget_card_expanded, View.VISIBLE)
+                views.setTextViewText(R.id.tv_widget_card_header, liveCard.headerStatus)
+                views.setTextViewText(R.id.tv_widget_card_arabic, liveCard.arabicText)
+                views.setTextViewText(R.id.tv_widget_card_meaning_bn, liveCard.meaningBn)
+                views.setImageViewResource(R.id.btn_widget_card_toggle, R.drawable.ic_card_minimize)
+                views.setInt(R.id.btn_widget_card_toggle, "setBackgroundResource", R.drawable.bg_speaker_button_on)
+            }
+
+            val toggleCardIntent = Intent(context, AsSaahWidgetProvider::class.java).apply {
+                action = ACTION_TOGGLE_CARD_SIZE
+            }
+            val toggleCardPendingIntent = PendingIntent.getBroadcast(
+                context,
+                1006,
+                toggleCardIntent,
+                PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+            )
+            views.setOnClickPendingIntent(R.id.btn_widget_card_toggle, toggleCardPendingIntent)
+
+            // Tapping the Live Dhikr Card opens the quick Dhikr popup selector
+            val cardPopupPendingIntent = PendingIntent.getActivity(
+                context,
+                1007,
+                Intent(context, DhikrPopupActivity::class.java).apply {
+                    flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
+                },
+                PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+            )
+            views.setOnClickPendingIntent(R.id.widget_live_card, cardPopupPendingIntent)
+
             // Tapping clock face opens MainActivity
             val openAppIntent = Intent(context, MainActivity::class.java).apply {
                 flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP
@@ -243,7 +345,7 @@ class AsSaahWidgetProvider : AppWidgetProvider() {
                 openAppIntent,
                 PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
             )
-            views.setOnClickPendingIntent(R.id.widget_root, openAppPendingIntent)
+            views.setOnClickPendingIntent(R.id.widget_clock_container, openAppPendingIntent)
 
             return views
         }

@@ -70,6 +70,7 @@ object AsSaahPrefs {
     private const val KEY_DHIKR_GAP_MS = "dhikr_gap_ms"
     private const val KEY_DHIKR_PLAYBACK_SCOPE = "dhikr_playback_scope"
     private const val KEY_DHIKR_ARMED = "dhikr_playback_armed"
+    private const val KEY_WIDGET_CARD_MINIMIZED = "widget_card_minimized"
     private const val KEY_TAHLIL_100_PATTERN = "tahlil_100_pattern_enabled"
     private const val KEY_BIG_MIX_SUBHAN = "big_mix_subhan"
     private const val KEY_BIG_MIX_HAMD = "big_mix_hamd"
@@ -126,6 +127,17 @@ object AsSaahPrefs {
     fun setDhikrArmed(context: Context, armed: Boolean) {
         val prefs = context.applicationContext.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
         prefs.edit().putBoolean(KEY_DHIKR_ARMED, armed).commit()
+    }
+
+    fun isWidgetCardMinimized(context: Context): Boolean {
+        val prefs = context.applicationContext.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+        return prefs.getBoolean(KEY_WIDGET_CARD_MINIMIZED, false)
+    }
+
+    @SuppressLint("ApplySharedPref")
+    fun setWidgetCardMinimized(context: Context, minimized: Boolean) {
+        val prefs = context.applicationContext.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+        prefs.edit().putBoolean(KEY_WIDGET_CARD_MINIMIZED, minimized).commit()
     }
 
     fun getSelectedPresetId(context: Context): String {

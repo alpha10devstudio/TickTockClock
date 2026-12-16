@@ -8,6 +8,8 @@ import android.content.IntentFilter
 import android.content.pm.PackageManager
 import android.graphics.Rect
 import android.os.Build
+import android.os.Handler
+import android.os.Looper
 import android.provider.Settings
 import android.text.TextUtils
 import android.view.accessibility.AccessibilityEvent
@@ -20,17 +22,20 @@ import com.alpha10.assaah.logic.TickConditionsEvaluator
 class AsSaahHomeVisibilityService : AccessibilityService() {
 
     private var screenReceiverRegistered = false
+    private val mainHandler = Handler(Looper.getMainLooper())
+    private val evaluateRunnable = Runnable { evaluateHomeWidgetVisibility() }
 
     private val screenStateReceiver = object : BroadcastReceiver() {
         override fun onReceive(context: Context, intent: Intent) {
             when (intent.action) {
                 Intent.ACTION_SCREEN_OFF -> {
+                    mainHandler.removeCallbacks(evaluateRunnable)
                     HomeVisibilityTracker.updateVisibility(this@AsSaahHomeVisibilityService, false)
                 }
 
                 Intent.ACTION_SCREEN_ON,
                 Intent.ACTION_USER_PRESENT -> {
-                    evaluateHomeWidgetVisibility()
+                    scheduleVisibilityCheck(delayMs = 80L)
                 }
             }
         }
@@ -40,21 +45,25 @@ class AsSaahHomeVisibilityService : AccessibilityService() {
         super.onServiceConnected()
         registerScreenReceiver()
         HomeVisibilityTracker.updateServiceState(this, true)
-        evaluateHomeWidgetVisibility()
+        scheduleVisibilityCheck(delayMs = 50L)
     }
 
     override fun onAccessibilityEvent(event: AccessibilityEvent?) {
         if (event == null) return
         when (event.eventType) {
             AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED,
-            AccessibilityEvent.TYPE_WINDOWS_CHANGED,
+            AccessibilityEvent.TYPE_WINDOWS_CHANGED -> {
+                scheduleVisibilityCheck(delayMs = 70L)
+            }
+
             AccessibilityEvent.TYPE_WINDOW_CONTENT_CHANGED -> {
-                evaluateHomeWidgetVisibility()
+                scheduleVisibilityCheck(delayMs = 220L)
             }
         }
     }
 
     override fun onInterrupt() {
+        mainHandler.removeCallbacks(evaluateRunnable)
         HomeVisibilityTracker.updateVisibility(this, false)
     }
 
@@ -68,7 +77,13 @@ class AsSaahHomeVisibilityService : AccessibilityService() {
         super.onDestroy()
     }
 
+    private fun scheduleVisibilityCheck(delayMs: Long) {
+        mainHandler.removeCallbacks(evaluateRunnable)
+        mainHandler.postDelayed(evaluateRunnable, delayMs)
+    }
+
     private fun cleanupAndStop() {
+        mainHandler.removeCallbacks(evaluateRunnable)
         unregisterScreenReceiver()
         HomeVisibilityTracker.updateServiceState(this, false)
     }

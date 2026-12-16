@@ -75,4 +75,8 @@
     <string name="toast_theme_switched">থিম: %1$s</string>
     <string name="popup_tick_sound_short">ঘড়ির সাউন্ড</string>
     <string name="toast_enable_visibility_tick">ঘড়ির টিক টিক শব্দের জন্য অ্যাপ থেকে ভিজিবিলিটি গার্ড চালু করুন</string>
+    <string name="widget_card_toggle_cd">লাইভ জিকির কার্ড ছোট বা বড় করুন</string>
+    <string name="widget_card_state_playing">চলছে • %1$s</string>
+    <string name="widget_card_state_waiting">অপেক্ষায় • %1$s</string>
+    <string name="widget_card_state_paused">বিরতি • %1$s</string>
 </resources>

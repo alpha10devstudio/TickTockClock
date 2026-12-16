@@ -1,87 +1,168 @@
 <?xml version="1.0" encoding="utf-8"?>
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/widget_root"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:contentDescription="@string/widget_accessibility_marker"
+    android:orientation="vertical"
     android:padding="4dp">
 
-    <AnalogClock
-        android:id="@+id/widget_analog_clock"
+    <FrameLayout
+        android:id="@+id/widget_clock_container"
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:layout_gravity="center"
-        android:dial="@drawable/clock_dial"
-        android:hand_hour="@drawable/clock_hour"
-        android:hand_minute="@drawable/clock_minute" />
+        android:layout_height="0dp"
+        android:layout_weight="1">
 
-    <ImageView
-        android:id="@+id/widget_second_hand_overlay"
+        <AnalogClock
+            android:id="@+id/widget_analog_clock"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_gravity="center"
+            android:dial="@drawable/clock_dial"
+            android:hand_hour="@drawable/clock_hour"
+            android:hand_minute="@drawable/clock_minute" />
+
+        <ImageView
+            android:id="@+id/widget_second_hand_overlay"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_gravity="center"
+            android:importantForAccessibility="no"
+            android:scaleType="fitCenter" />
+
+        <ImageView
+            android:id="@+id/widget_custom_clock_canvas"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_gravity="center"
+            android:importantForAccessibility="no"
+            android:scaleType="fitCenter"
+            android:visibility="gone" />
+
+        <ImageButton
+            android:id="@+id/btn_widget_theme"
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:layout_gravity="top|start"
+            android:layout_marginStart="4dp"
+            android:layout_marginTop="4dp"
+            android:background="@drawable/bg_speaker_button_on"
+            android:contentDescription="@string/theme_toggle_cd"
+            android:padding="8dp"
+            android:scaleType="fitCenter"
+            android:src="@drawable/ic_theme_palette" />
+
+        <ImageButton
+            android:id="@+id/btn_widget_list"
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:layout_gravity="bottom|start"
+            android:layout_marginStart="4dp"
+            android:layout_marginBottom="4dp"
+            android:background="@drawable/bg_speaker_button_on"
+            android:contentDescription="@string/list_toggle_cd"
+            android:padding="8dp"
+            android:scaleType="fitCenter"
+            android:src="@drawable/ic_dhikr_list" />
+
+        <ImageButton
+            android:id="@+id/btn_widget_dhikr_toggle"
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:layout_gravity="top|end"
+            android:layout_marginTop="4dp"
+            android:layout_marginEnd="4dp"
+            android:background="@drawable/bg_speaker_button_off"
+            android:contentDescription="@string/dhikr_toggle_cd"
+            android:padding="8dp"
+            android:scaleType="fitCenter"
+            android:src="@drawable/ic_dhikr_play" />
+
+        <ImageButton
+            android:id="@+id/btn_widget_speaker"
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:layout_gravity="bottom|end"
+            android:layout_marginEnd="4dp"
+            android:layout_marginBottom="4dp"
+            android:background="@drawable/bg_speaker_button_on"
+            android:contentDescription="@string/tick_toggle_cd"
+            android:padding="8dp"
+            android:scaleType="fitCenter"
+            android:src="@drawable/ic_tick_sound_on" />
+
+    </FrameLayout>
+
+    <LinearLayout
+        android:id="@+id/widget_live_card"
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:layout_gravity="center"
-        android:importantForAccessibility="no"
-        android:scaleType="fitCenter" />
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="4dp"
+        android:layout_marginTop="6dp"
+        android:background="@drawable/bg_widget_live_card"
+        android:orientation="vertical"
+        android:paddingHorizontal="12dp"
+        android:paddingVertical="7dp">
 
-    <ImageView
-        android:id="@+id/widget_custom_clock_canvas"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:layout_gravity="center"
-        android:importantForAccessibility="no"
-        android:scaleType="fitCenter"
-        android:visibility="gone" />
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
 
-    <ImageButton
-        android:id="@+id/btn_widget_theme"
-        android:layout_width="36dp"
-        android:layout_height="36dp"
-        android:layout_gravity="top|start"
-        android:layout_marginStart="4dp"
-        android:layout_marginTop="4dp"
-        android:background="@drawable/bg_speaker_button_on"
-        android:contentDescription="@string/theme_toggle_cd"
-        android:padding="8dp"
-        android:scaleType="fitCenter"
-        android:src="@drawable/ic_theme_palette" />
+            <TextView
+                android:id="@+id/tv_widget_card_header"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:textColor="#F5B400"
+                android:textSize="11sp"
+                android:textStyle="bold" />
 
-    <ImageButton
-        android:id="@+id/btn_widget_list"
-        android:layout_width="36dp"
-        android:layout_height="36dp"
-        android:layout_gravity="bottom|start"
-        android:layout_marginStart="4dp"
-        android:layout_marginBottom="4dp"
-        android:background="@drawable/bg_speaker_button_on"
-        android:contentDescription="@string/list_toggle_cd"
-        android:padding="8dp"
-        android:scaleType="fitCenter"
-        android:src="@drawable/ic_dhikr_list" />
+            <ImageButton
+                android:id="@+id/btn_widget_card_toggle"
+                android:layout_width="28dp"
+                android:layout_height="28dp"
+                android:layout_marginStart="8dp"
+                android:background="@drawable/bg_speaker_button_off"
+                android:contentDescription="@string/widget_card_toggle_cd"
+                android:padding="5dp"
+                android:scaleType="fitCenter"
+                android:src="@drawable/ic_card_minimize" />
+        </LinearLayout>
 
-    <ImageButton
-        android:id="@+id/btn_widget_dhikr_toggle"
-        android:layout_width="36dp"
-        android:layout_height="36dp"
-        android:layout_gravity="top|end"
-        android:layout_marginTop="4dp"
-        android:layout_marginEnd="4dp"
-        android:background="@drawable/bg_speaker_button_off"
-        android:contentDescription="@string/dhikr_toggle_cd"
-        android:padding="8dp"
-        android:scaleType="fitCenter"
-        android:src="@drawable/ic_dhikr_play" />
+        <LinearLayout
+            android:id="@+id/layout_widget_card_expanded"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:orientation="vertical">
 
-    <ImageButton
-        android:id="@+id/btn_widget_speaker"
-        android:layout_width="36dp"
-        android:layout_height="36dp"
-        android:layout_gravity="bottom|end"
-        android:layout_marginEnd="4dp"
-        android:layout_marginBottom="4dp"
-        android:background="@drawable/bg_speaker_button_on"
-        android:contentDescription="@string/tick_toggle_cd"
-        android:padding="8dp"
-        android:scaleType="fitCenter"
-        android:src="@drawable/ic_tick_sound_on" />
+            <TextView
+                android:id="@+id/tv_widget_card_arabic"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:gravity="center"
+                android:maxLines="2"
+                android:textColor="#FFFFFF"
+                android:textSize="17sp"
+                android:textStyle="bold" />
 
-</FrameLayout>
+            <TextView
+                android:id="@+id/tv_widget_card_meaning_bn"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:ellipsize="end"
+                android:gravity="center"
+                android:maxLines="2"
+                android:textColor="#D4E8DC"
+                android:textSize="12sp" />
+        </LinearLayout>
+
+    </LinearLayout>
+
+</LinearLayout>

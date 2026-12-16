@@ -129,9 +129,12 @@ class DhikrPlaybackService : Service() {
         isActivelyPlaying = true
         isPausedState = false
         activePresetId = preset.id
-        currentStepTitle = queue.first().label
+        val firstStep = queue.first()
+        currentStepTitle = firstStep.label
+        currentStepArabic = firstStep.arabic
+        currentStepMeaningBn = firstStep.meaningBn
 
-        promoteToForeground(buildNotification(preset, queue.first(), isPlayingNow = true))
+        promoteToForeground(buildNotification(preset, firstStep, isPlayingNow = true))
         notifyStateChanged(this)
         playCurrentTrack()
     }
@@ -142,6 +145,8 @@ class DhikrPlaybackService : Service() {
         val step = trackQueue[trackIndex]
 
         currentStepTitle = step.label
+        currentStepArabic = step.arabic
+        currentStepMeaningBn = step.meaningBn
         updateNotification(buildNotification(preset, step, isPlayingNow = true))
         notifyStateChanged(this)
 
@@ -280,6 +285,8 @@ class DhikrPlaybackService : Service() {
         isPausedState = false
         activePresetId = null
         currentStepTitle = null
+        currentStepArabic = null
+        currentStepMeaningBn = null
 
         notifyStateChanged(this)
     }
@@ -414,6 +421,11 @@ class DhikrPlaybackService : Service() {
 
         const val EXTRA_PRESET_ID = "extra_preset_id"
 
+        private const val PRESET_DEBOUNCE_MS = 320L
+
+        private val triggerHandler = Handler(Looper.getMainLooper())
+        private var pendingStartRunnable: Runnable? = null
+
         @Volatile
         var isServiceActive: Boolean = false
             private set
@@ -434,6 +446,19 @@ class DhikrPlaybackService : Service() {
         var currentStepTitle: String? = null
             private set
 
+        @Volatile
+        var currentStepArabic: String? = null
+            private set
+
+        @Volatile
+        var currentStepMeaningBn: String? = null
+            private set
+
+        private fun cancelPendingStart() {
+            pendingStartRunnable?.let { triggerHandler.removeCallbacks(it) }
+            pendingStartRunnable = null
+        }
+
         private fun notifyStateChanged(context: Context) {
             val appCtx = context.applicationContext
             val stateIntent = Intent(ACTION_STATE_CHANGED).apply {
@@ -445,13 +470,19 @@ class DhikrPlaybackService : Service() {
 
         fun startPreset(context: Context, presetId: String) {
             val appCtx = context.applicationContext
+            cancelPendingStart()
+            if (activePresetId != presetId) {
+                currentStepTitle = null
+                currentStepArabic = null
+                currentStepMeaningBn = null
+            }
             AsSaahPrefs.setSelectedPresetId(appCtx, presetId)
             AsSaahPrefs.setDhikrArmed(appCtx, true)
 
             if (AsSaahPrefs.getDhikrPlaybackScope(appCtx) == DhikrPlaybackScope.HOME_WIDGET_ONLY &&
                 !TickConditionsEvaluator.isHomeWidgetReady(appCtx)
             ) {
-                // Do not play yet while inside app/background; auto-starts when Home Screen appears.
+                // Do not play yet while inside app/background or while Home settle timer is pending.
                 if (isServiceActive) {
                     try {
                         appCtx.startService(
@@ -467,11 +498,24 @@ class DhikrPlaybackService : Service() {
                 return
             }
 
-            val intent = Intent(appCtx, DhikrPlaybackService::class.java).apply {
-                action = ACTION_PLAY
-                putExtra(EXTRA_PRESET_ID, presetId)
+            notifyStateChanged(appCtx)
+            val runnable = Runnable {
+                pendingStartRunnable = null
+                if (!AsSaahPrefs.isDhikrArmed(appCtx)) return@Runnable
+                if (AsSaahPrefs.getDhikrPlaybackScope(appCtx) == DhikrPlaybackScope.HOME_WIDGET_ONLY &&
+                    !TickConditionsEvaluator.isHomeWidgetReady(appCtx)
+                ) {
+                    return@Runnable
+                }
+                val targetId = AsSaahPrefs.getSelectedPresetId(appCtx)
+                val intent = Intent(appCtx, DhikrPlaybackService::class.java).apply {
+                    action = ACTION_PLAY
+                    putExtra(EXTRA_PRESET_ID, targetId)
+                }
+                ContextCompat.startForegroundService(appCtx, intent)
             }
-            ContextCompat.startForegroundService(appCtx, intent)
+            pendingStartRunnable = runnable
+            triggerHandler.postDelayed(runnable, PRESET_DEBOUNCE_MS)
         }
 
         fun toggleFromExternal(context: Context) {
@@ -498,6 +542,7 @@ class DhikrPlaybackService : Service() {
 
         fun pauseForHomeHide(context: Context) {
             val appCtx = context.applicationContext
+            cancelPendingStart()
             if (!isServiceActive && !isActivelyPlaying) return
             try {
                 val intent = Intent(appCtx, DhikrPlaybackService::class.java).apply {
@@ -512,8 +557,7 @@ class DhikrPlaybackService : Service() {
             val appCtx = context.applicationContext
             val scope = AsSaahPrefs.getDhikrPlaybackScope(appCtx)
             if (scope == DhikrPlaybackScope.HOME_WIDGET_ONLY) {
-                if (isServiceActive || isActivelyPlaying) {
-                    AsSaahPrefs.setDhikrArmed(appCtx, true)
+                if (isServiceActive || isActivelyPlaying || AsSaahPrefs.isDhikrArmed(appCtx)) {
                     if (!TickConditionsEvaluator.isHomeWidgetReady(appCtx)) {
                         pauseForHomeHide(appCtx)
                     }
@@ -537,6 +581,7 @@ class DhikrPlaybackService : Service() {
 
         fun stopPlayback(context: Context) {
             val appCtx = context.applicationContext
+            cancelPendingStart()
             AsSaahPrefs.setDhikrArmed(appCtx, false)
             if (isServiceActive) {
                 try {

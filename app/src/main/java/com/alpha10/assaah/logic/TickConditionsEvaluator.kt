@@ -28,6 +28,7 @@ object TickConditionsEvaluator {
         if (!isDeviceUnlocked(context)) return false
         if (!HomeVisibilityTracker.isServiceConnected) return false
         if (!HomeVisibilityTracker.isHomeWidgetVisible) return false
+        if (!HomeVisibilityTracker.isHomeSettled) return false
         return true
     }
 

@@ -49,6 +49,7 @@
                 <action android:name="com.alpha10.assaah.ACTION_TOGGLE_DHIKR" />
                 <action android:name="com.alpha10.assaah.ACTION_TOGGLE_TICK_SOUND" />
                 <action android:name="com.alpha10.assaah.ACTION_CYCLE_THEME" />
+                <action android:name="com.alpha10.assaah.ACTION_TOGGLE_CARD_SIZE" />
                 <action android:name="com.alpha10.assaah.ACTION_REFRESH_WIDGETS" />
                 <action android:name="android.intent.action.TIME_SET" />
                 <action android:name="android.intent.action.TIMEZONE_CHANGED" />
